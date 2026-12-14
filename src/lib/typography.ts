@@ -32,6 +32,7 @@ const untouchedKeys = new Set([
   "role",
   "roleParts",
   "href",
+  "src",
   "path",
   "paths",
   "emailSubject",

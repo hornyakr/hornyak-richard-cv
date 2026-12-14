@@ -16,7 +16,10 @@ function resolveSiteUrl(): string {
 export const siteUrl = resolveSiteUrl();
 
 export const pageTitle = (cv: CV) => `${cv.name} – ${cv.role}`;
-export const pageDescription = (cv: CV) => plainText(`${cv.profile.lead} ${cv.valueProposition}`);
+export const pageDescription = (cv: CV) => plainText(cv.metaDescription);
+
+/** A tartalom utolsó érdemi frissítése (sitemap, strukturált adat). Tartalomváltozáskor léptetendő. */
+export const contentUpdated = "2026-12-14";
 
 /** hreflang-alternatívák: minden nyelv a saját útvonalán, x-default a magyar. */
 export const languageAlternates: Record<string, string> = {
