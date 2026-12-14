@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { content, locales } from "@/content";
 import { privacy } from "@/content/privacy";
-import { languageAlternates, siteUrl } from "@/lib/site";
+import { contentUpdated, languageAlternates, siteUrl } from "@/lib/site";
 
 const absolute = (path: string) => new URL(path, siteUrl).toString();
 
@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...locales.map((locale) => ({
       url: absolute(content[locale].path),
+      lastModified: contentUpdated,
       changeFrequency: "monthly" as const,
       priority: locale === "hu" ? 1 : 0.9,
       alternates: { languages },

@@ -152,10 +152,14 @@ export type CV = {
   role: string;
   roleParts: [string, string];
   location: string;
+  /** A település(ek) külön, a strukturált adathoz. */
+  localities: string[];
   email: string;
   github: Link;
   cvPdf: Link & { fileName: string };
   valueProposition: string;
+  /** Rövid keresőtalálati leírás (legfeljebb kb. 160 karakter). */
+  metaDescription: string;
   stats: Stat[];
   workflowSteps: string[];
   profile: {

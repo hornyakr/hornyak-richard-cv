@@ -91,6 +91,7 @@ export const en: CV = {
   role: "Technical Business Analyst | Web and Low-code Developer",
   roleParts: ["Technical Business Analyst", "Web and Low-code Developer"],
   location: "Székesfehérvár / Budapest, Hungary",
+  localities: ["Székesfehérvár", "Budapest"],
   email: "hornyak.richard94@gmail.com",
   github: { label: "github.com/hornyakr", href: "https://github.com/hornyakr" },
   cvPdf: {
@@ -98,6 +99,8 @@ export const en: CV = {
     href: "/Hornyak_Richard_CV_Technical_Business_Analyst_EN.pdf",
     fileName: "Hornyak_Richard_CV_Technical_Business_Analyst_EN.pdf",
   },
+  metaDescription:
+    "Technical Business Analyst with a web and low-code background: requirements, functional specifications, BPMN/UML models and delivery. Projects and client work.",
   valueProposition:
     "I elicit and refine business requirements, produce functional specifications, process and data models, and then either hand the solution over to the development team or build it myself.",
   stats: [
