@@ -9,27 +9,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { content } from "@/content";
 import type { Locale } from "@/content/types";
-import { siteUrl } from "@/lib/site";
+import { profileJsonLd } from "@/lib/structured-data";
 
 /** Az egyoldalas önéletrajz a megadott nyelven. */
 export function HomePage({ locale }: { locale: Locale }) {
   const cv = content[locale];
   const { sections, ui } = cv;
   const [emailUser, emailDomain] = cv.email.split("@");
-
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: cv.name,
-    jobTitle: cv.roleParts[0],
-    description: cv.profile.lead,
-    url: new URL(cv.path, siteUrl).toString(),
-    email: `mailto:${cv.email}`,
-    sameAs: [cv.github.href],
-    address: { "@type": "PostalAddress", addressLocality: cv.location, addressCountry: "HU" },
-    knowsLanguage: cv.languages.map((language) => language.name),
-    knowsAbout: cv.keywords,
-  };
 
   return (
     <>
@@ -42,7 +28,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(profileJsonLd(cv)).replace(/</g, "\\u003c"),
         }}
       />
 

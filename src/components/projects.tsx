@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { ArrowUpRightIcon, LockIcon, SparkIcon } from "@/components/icons";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { useContent } from "@/components/content-provider";
@@ -21,6 +23,42 @@ function Tags({ tags }: { tags: readonly string[] }) {
   );
 }
 
+/**
+ * Nyitókép a kártya tetején. Ha van link, a kép is oda visz, de a billentyűzetes és
+ * felolvasós bejárásból kimarad: ugyanaz a link a kártya alján szöveggel is ott van.
+ */
+function ProjectCover({ project }: { project: Project }) {
+  const image = project.image!;
+  const picture = (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      width={1280}
+      height={800}
+      sizes="(min-width: 1024px) 32rem, (min-width: 768px) 45vw, 92vw"
+      className="h-[clamp(7rem,22svh,15rem)] w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover/cover:scale-[1.03]"
+    />
+  );
+  return (
+    <div className="mb-5 overflow-hidden rounded-xl border border-line bg-surface-muted">
+      {project.link ? (
+        <a
+          href={project.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="group/cover block"
+        >
+          {picture}
+        </a>
+      ) : (
+        picture
+      )}
+    </div>
+  );
+}
+
 export function ProjectCard({ project, featured }: { project: Project; featured?: boolean }) {
   const { ui } = useContent().cv;
   return (
@@ -29,6 +67,8 @@ export function ProjectCard({ project, featured }: { project: Project; featured?
         featured ? "border-accent/35" : ""
       }`}
     >
+      {project.image && <ProjectCover project={project} />}
+
       <header>
         <p className="font-mono text-xs text-ink-muted">{project.context}</p>
         <h4 className="mt-3 font-display text-2xl font-semibold tracking-tight">{project.title}</h4>
@@ -53,7 +93,7 @@ export function ProjectCard({ project, featured }: { project: Project; featured?
       <div className="mt-auto pt-6">
         <Tags tags={project.tags} />
         {(project.isPrivate || project.link) && (
-          <div className="mt-5 border-t border-line pt-4">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4">
             {project.isPrivate && (
               <p className="inline-flex items-center gap-2 text-sm text-ink-muted">
                 <LockIcon className="text-accent" />

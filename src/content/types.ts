@@ -65,6 +65,13 @@ export type Project = {
   /** Privát repó: nincs link, csak a leírás. */
   isPrivate?: boolean;
   link?: Link;
+  /** Nyitókép a futó oldalról (1280×800 WebP a `public/projects/` alatt). */
+  image?: ProjectImage;
+};
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
 };
 
 export type ProjectGroup = {
@@ -145,10 +152,14 @@ export type CV = {
   role: string;
   roleParts: [string, string];
   location: string;
+  /** A település(ek) külön, a strukturált adathoz. */
+  localities: string[];
   email: string;
   github: Link;
   cvPdf: Link & { fileName: string };
   valueProposition: string;
+  /** Rövid keresőtalálati leírás (legfeljebb kb. 160 karakter). */
+  metaDescription: string;
   stats: Stat[];
   workflowSteps: string[];
   profile: {

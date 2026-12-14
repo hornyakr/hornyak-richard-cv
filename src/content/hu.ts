@@ -92,6 +92,7 @@ export const hu: CV = {
   role: "Technical Business Analyst | Web- és low-code fejlesztő",
   roleParts: ["Technical Business Analyst", "Web- és low-code fejlesztő"],
   location: "Székesfehérvár / Budapest",
+  localities: ["Székesfehérvár", "Budapest"],
   email: "hornyak.richard94@gmail.com",
   github: { label: "github.com/hornyakr", href: "https://github.com/hornyakr" },
   cvPdf: {
@@ -99,6 +100,8 @@ export const hu: CV = {
     href: "/Hornyak_Richard_CV_Technical_Business_Analyst.pdf",
     fileName: "Hornyak_Richard_CV_Technical_Business_Analyst.pdf",
   },
+  metaDescription:
+    "Technical Business Analyst web- és low-code fejlesztői háttérrel: igényfelmérés, specifikáció, BPMN/UML-modellezés és megvalósítás. Referenciák és projektek.",
   valueProposition:
     "Felmérem és pontosítom az üzleti igényeket, funkcionális specifikációt, folyamat- és adatmodellt készítek, majd a megoldást átadom a fejlesztőcsapatnak, vagy magam valósítom meg.",
   stats: [
@@ -118,9 +121,9 @@ export const hu: CV = {
       detail: "egy hatósági rendszer iratkezelése REST API-n keresztül",
     },
     {
-      value: "2 100+",
-      label: "commit a Winzardban",
-      detail: "130+ elfogadott PR a saját alkalmazásgyártó platformon",
+      value: "4 500+",
+      label: "commit a Winzard Platformon",
+      detail: "670+ elfogadott PR a saját alkalmazásgyártó platformon",
     },
   ],
   workflowSteps: [
@@ -236,19 +239,23 @@ export const hu: CV = {
           isPrivate: true,
         },
         {
-          title: "Winzard",
-          tagline: "Specifikációvezérelt alkalmazásgyártó platform",
+          title: "Winzard Platform",
+          tagline: "Specifikációvezérelt alkalmazásgyártás, a felméréstől a kiadásig",
           context: "Saját projekt, 2026 júliusától",
           tags: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "Docker"],
           description:
-            "Saját keretrendszer és gyártási lánc, amely jóváhagyott üzleti specifikációból (ApplicationSpec, UML) ellenőrzötten állít elő alkalmazást: adatmodellt, Prisma-sémát, jogosultságokat, workflow-kat és teszteket. Újrahasznosítható modulok (autentikáció, LDAP/AD, levelezés, értesítések, ütemező), elfogadási esetekre épülő automatikus ellenőrzés, emberi jóváhagyás és UAT-kiadás.",
+            "A Winzard gyártási lánca és a Tervező egy platformba egyesült, öt alrendszerrel: Tervező, Gyártás, Megrendelői portál, Admin és Jegyközpont. A Tervezőben interjúkból, tizenegy jóváhagyott fázisban készül el az üzleti specifikáció; a Gyártás ebből ellenőrzötten állítja elő az adatmodellt, a jogosultságokat, a workflow-kat és a teszteket.",
           metrics: [
-            { value: "2 100+", label: "commit" },
-            { value: "130+", label: "elfogadott PR" },
-            { value: "50", label: "újrahasznosítható modul" },
-            { value: "47", label: "elfogadási eset" },
+            { value: "4 500+", label: "commit" },
+            { value: "670+", label: "elfogadott PR" },
+            { value: "5", label: "alrendszer egy platformon" },
+            { value: "34 óra", label: "a leggyorsabb felmérés" },
           ],
           isPrivate: true,
+          link: {
+            label: "winzard-platform.vercel.app",
+            href: "https://winzard-platform.vercel.app",
+          },
         },
       ],
     },
@@ -276,10 +283,49 @@ export const hu: CV = {
       ],
     },
     {
-      id: "portfolio",
-      title: "Portfólió",
-      intro: "Nyilvánosan elérhető saját projektek.",
+      id: "referenciak",
+      title: "Referenciamunkák és portfólió",
+      intro: "Megrendelőknek készült és saját munkák, amelyek élőben megnézhetők.",
       projects: [
+        {
+          title: "Pályáztatás",
+          tagline: "Pályázatfigyelő és ügyfélkezelő rendszer",
+          context: "Megrendelői projekt, 2026 decemberétől",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "Belső alkalmazás egy pályázatíró cégcsoportnak: kiírt pályázatokhoz keres illő cégeket, megkeresi őket, méri az eredményt, és projektet indít. Az üzleti specifikáció a Winzard Tervezőjében készült, az alkalmazás a Winzard moduljaiból épül; a nyilvános oldal interaktívan mutatja be, hogyan lesz a kiírásból beadott pályázat.",
+          link: { label: "palyaztatas-uat.vercel.app", href: "https://palyaztatas-uat.vercel.app" },
+          image: {
+            src: "/projects/palyaztatas.webp",
+            alt: "A Pályáztatás nyitóoldala: „Megkeressük a pályázatot, amely a cégére illik”",
+          },
+        },
+        {
+          title: "Sipos Ferenc festő",
+          tagline: "Kétnyelvű galéria, webshop és saját kezelőfelület",
+          context: "Megrendelői weboldal, 2026",
+          tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel Blob"],
+          description:
+            "A régi statikus oldal teljes tartalmát (93 festmény és 301 további munka) új, kétnyelvű oldalra költöztettem, a régi URL-ek átirányításával. A látogató ajánlatot tehet egy képre, megvásárolhatja, vagy egyedi képet rendelhet; a festő a saját Műterem-felületén kezeli az ajánlatokat, a rendeléseket és a képeket.",
+          link: { label: "siposferenc-web.vercel.app", href: "https://siposferenc-web.vercel.app" },
+          image: {
+            src: "/projects/sipos-ferenc.webp",
+            alt: "Sipos Ferenc weboldalának nyitóképe: „Gyere be, nézz körül nálam.”",
+          },
+        },
+        {
+          title: "CityPlan",
+          tagline: "Településtervező iroda megújult weboldala",
+          context: "Megrendelői weboldal",
+          tags: ["HTML", "CSS", "JavaScript", "Keretrendszer nélkül"],
+          description:
+            "Új, reszponzív oldal a régi tartalommal és URL-szerkezettel, így a régi linkek sem törnek el. Natív HTML, CSS és JavaScript, keretrendszer nélkül; saját buildszkript állítja elő az oldalakat, az oldaltérképet és a strukturált adatokat, impresszummal, adatkezelési és akadálymentességi nyilatkozattal.",
+          link: { label: "cityplan-demo.vercel.app", href: "https://cityplan-demo.vercel.app" },
+          image: {
+            src: "/projects/cityplan.webp",
+            alt: "A CityPlan nyitóoldala: „Terület- és településfejlesztés, -rendezés”",
+          },
+        },
         {
           title: "Ingatlan Portál",
           tagline: "Publikus portál és belső CRM-koncepció",
@@ -291,14 +337,10 @@ export const hu: CV = {
             label: "ingatlan-portal-five.vercel.app",
             href: "https://ingatlan-portal-five.vercel.app",
           },
-        },
-        {
-          title: "CityPlan",
-          tagline: "Weboldal",
-          context: "Saját projekt",
-          tags: ["Natív JavaScript és HTML", "Keretrendszer nélkül"],
-          description: "Weboldal natív JavaScripttel és HTML-lel, keretrendszer nélkül.",
-          link: { label: "cityplan.hu", href: "https://cityplan.hu" },
+          image: {
+            src: "/projects/ingatlan-portal.webp",
+            alt: "Az Ingatlan Portál nyitóoldala ingatlankeresővel",
+          },
         },
       ],
     },
