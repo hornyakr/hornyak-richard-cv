@@ -65,6 +65,13 @@ export type Project = {
   /** Privát repó: nincs link, csak a leírás. */
   isPrivate?: boolean;
   link?: Link;
+  /** Nyitókép a futó oldalról (1280×800 WebP a `public/projects/` alatt). */
+  image?: ProjectImage;
+};
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
 };
 
 export type ProjectGroup = {

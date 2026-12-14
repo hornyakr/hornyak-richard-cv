@@ -118,9 +118,9 @@ export const en: CV = {
       detail: "document management integrated via a REST API in a public-authority system",
     },
     {
-      value: "2,100+",
-      label: "commits on Winzard",
-      detail: "130+ merged PRs on my own application production platform",
+      value: "4,500+",
+      label: "commits on Winzard Platform",
+      detail: "670+ merged PRs on my own application production platform",
     },
   ],
   workflowSteps: [
@@ -236,19 +236,23 @@ export const en: CV = {
           isPrivate: true,
         },
         {
-          title: "Winzard",
-          tagline: "Specification-Driven Application Production Platform",
+          title: "Winzard Platform",
+          tagline: "Specification-Driven Application Production, from Discovery to Release",
           context: "Personal project, since July 2026",
           tags: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "Docker"],
           description:
-            "My own framework and production pipeline that builds applications in a verified way from an approved business specification (ApplicationSpec, UML): data model, Prisma schema, permissions, workflows and tests. Reusable modules (authentication, LDAP/AD, mail, notifications, scheduler), automated verification based on acceptance cases, human approval and UAT release.",
+            "The Winzard production pipeline and the Planner have merged into one platform with five subsystems: Planner, Production, Client Portal, Admin and Ticket Centre. In the Planner, the business specification is built from interviews in eleven approved phases; Production then generates the data model, permissions, workflows and tests from it in a verified way.",
           metrics: [
-            { value: "2,100+", label: "commits" },
-            { value: "130+", label: "merged PRs" },
-            { value: "50", label: "reusable modules" },
-            { value: "47", label: "acceptance cases" },
+            { value: "4,500+", label: "commits" },
+            { value: "670+", label: "merged PRs" },
+            { value: "5", label: "subsystems in one platform" },
+            { value: "34 h", label: "fastest discovery" },
           ],
           isPrivate: true,
+          link: {
+            label: "winzard-platform.vercel.app",
+            href: "https://winzard-platform.vercel.app",
+          },
         },
       ],
     },
@@ -276,10 +280,49 @@ export const en: CV = {
       ],
     },
     {
-      id: "portfolio",
-      title: "Portfolio",
-      intro: "Publicly available personal projects.",
+      id: "references",
+      title: "Client work and portfolio",
+      intro: "Work built for clients and personal projects, all viewable live.",
       projects: [
+        {
+          title: "Pályáztatás",
+          tagline: "Grant Tracking and Client Outreach System",
+          context: "Client project, since December 2026",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "Internal application for a grant-writing group: it finds companies that fit open calls, reaches out to them, measures the results and launches projects. The business specification was built in the Winzard Planner and the application is assembled from Winzard modules; the public site shows interactively how a call becomes a submitted application.",
+          link: { label: "palyaztatas-uat.vercel.app", href: "https://palyaztatas-uat.vercel.app" },
+          image: {
+            src: "/projects/palyaztatas.webp",
+            alt: "Pályáztatás landing page: finding the grant that fits your company",
+          },
+        },
+        {
+          title: "Ferenc Sipos, Painter",
+          tagline: "Bilingual Gallery, Shop and Own Back Office",
+          context: "Client website, 2026",
+          tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel Blob"],
+          description:
+            "I migrated the full content of the old static site (93 paintings and 301 further works) to a new bilingual site, redirecting every old URL. Visitors can make an offer on a painting, buy it or commission a new one; the painter manages offers, orders and images in his own Studio back office.",
+          link: { label: "siposferenc-web.vercel.app", href: "https://siposferenc-web.vercel.app" },
+          image: {
+            src: "/projects/sipos-ferenc.webp",
+            alt: "Ferenc Sipos website hero: a framed painting on a dark wall",
+          },
+        },
+        {
+          title: "CityPlan",
+          tagline: "Redesigned Website for an Urban Planning Practice",
+          context: "Client website",
+          tags: ["HTML", "CSS", "JavaScript", "No framework"],
+          description:
+            "A new responsive site that keeps the old content and URL structure, so existing links keep working. Vanilla HTML, CSS and JavaScript without a framework; a custom build script generates the pages, the sitemap and structured data, with legal notice, privacy and accessibility statements.",
+          link: { label: "cityplan-demo.vercel.app", href: "https://cityplan-demo.vercel.app" },
+          image: {
+            src: "/projects/cityplan.webp",
+            alt: "CityPlan landing page: regional and urban development and planning",
+          },
+        },
         {
           title: "Real Estate Portal",
           tagline: "Public Portal and Internal CRM Concept",
@@ -291,14 +334,10 @@ export const en: CV = {
             label: "ingatlan-portal-five.vercel.app",
             href: "https://ingatlan-portal-five.vercel.app",
           },
-        },
-        {
-          title: "CityPlan",
-          tagline: "Website",
-          context: "Personal project",
-          tags: ["Vanilla JavaScript and HTML", "No framework"],
-          description: "Website built with vanilla JavaScript and HTML, without a framework.",
-          link: { label: "cityplan.hu", href: "https://cityplan.hu" },
+          image: {
+            src: "/projects/ingatlan-portal.webp",
+            alt: "Real Estate Portal landing page with property search",
+          },
         },
       ],
     },
