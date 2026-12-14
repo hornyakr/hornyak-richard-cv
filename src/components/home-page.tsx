@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/site-header";
 import { content } from "@/content";
 import type { Locale } from "@/content/types";
 import { profileJsonLd } from "@/lib/structured-data";
+import { plainText } from "@/lib/typography";
 
 /** Az egyoldalas önéletrajz a megadott nyelven. */
 export function HomePage({ locale }: { locale: Locale }) {
@@ -28,7 +29,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(profileJsonLd(cv)).replace(/</g, "\\u003c"),
+          __html: plainText(JSON.stringify(profileJsonLd(cv))).replace(/</g, "\\u003c"),
         }}
       />
 

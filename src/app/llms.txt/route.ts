@@ -1,6 +1,7 @@
 import { content, locales } from "@/content";
 import type { CV } from "@/content/types";
 import { contentUpdated, pageTitle, siteUrl } from "@/lib/site";
+import { plainText } from "@/lib/typography";
 
 /**
  * /llms.txt: az önéletrajz Markdownban, nyelvi modelleknek és AI-keresőknek.
@@ -83,7 +84,8 @@ export function GET() {
     ...locales.map((locale) => cvMarkdown(content[locale])),
     `Updated: ${contentUpdated}`,
   ].join("\n\n---\n\n");
-  return new Response(`${body}\n`, {
+  // A megjelenítéshez tett szóösszekötők a szöveges kimenetbe nem kellenek.
+  return new Response(`${plainText(body)}\n`, {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 }
