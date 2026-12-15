@@ -320,7 +320,7 @@ export const hu: CV = {
           tags: ["HTML", "CSS", "JavaScript", "Keretrendszer nélkül"],
           description:
             "Új, reszponzív oldal a régi tartalommal és URL-szerkezettel, így a régi linkek sem törnek el. Natív HTML, CSS és JavaScript, keretrendszer nélkül; saját buildszkript állítja elő az oldalakat, az oldaltérképet és a strukturált adatokat, impresszummal, adatkezelési és akadálymentességi nyilatkozattal.",
-          link: { label: "cityplan-demo.vercel.app", href: "https://cityplan-demo.vercel.app" },
+          link: { label: "cityplan.hu", href: "https://cityplan.hu" },
           image: {
             src: "/projects/cityplan.webp",
             alt: "A CityPlan nyitóoldala: „Terület- és településfejlesztés, -rendezés”",
