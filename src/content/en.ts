@@ -327,6 +327,19 @@ export const en: CV = {
           },
         },
         {
+          title: "Quiz Star",
+          tagline: "Quizmaster Console with a Live Scoreboard",
+          context: "Echobase Kft.",
+          tags: ["React", "TypeScript", "Vite", "Redux Toolkit", "Tailwind CSS"],
+          description:
+            "A browser-based app for quiz nights at schools, companies or among friends. The quizmaster prepares the questions, adds the teams and keeps score; the scoreboard can be projected from a separate tab and updates along with the scoring. A game can be replayed in several sessions with different teams.",
+          link: { label: "quizstar.ebtest.hu", href: "https://quizstar.ebtest.hu" },
+          image: {
+            src: "/projects/quizstar.webp",
+            alt: "Quiz Star landing page: welcome screen with the Quiz Star logo",
+          },
+        },
+        {
           title: "Real Estate Portal",
           tagline: "Public Portal and Internal CRM Concept",
           context: "Personal project",
