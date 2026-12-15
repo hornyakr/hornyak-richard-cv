@@ -288,16 +288,16 @@ export const en: CV = {
       intro: "Work built for clients and personal projects, all viewable live.",
       projects: [
         {
-          title: "Pályáztatás",
-          tagline: "Grant Tracking and Client Outreach System",
-          context: "Client project, since December 2026",
+          title: "Cégvarázs",
+          tagline: "Service Website and Internal CRM, Built with Winzard",
+          context: "Personal project, since December 2026",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
-            "Internal application for a grant-writing group: it finds companies that fit open calls, reaches out to them, measures the results and launches projects. The business specification was built in the Winzard Planner and the application is assembled from Winzard modules; the public site shows interactively how a call becomes a submitted application.",
+            "A website offering documentation, process improvement, digitalisation and custom software, backed by its own, continuously growing business system. The CRM follows each client from lead through needs assessment and offer to contract and project, with grant monitoring, company data and campaigns.",
           link: { label: "palyaztatas-uat.vercel.app", href: "https://palyaztatas-uat.vercel.app" },
           image: {
-            src: "/projects/palyaztatas.webp",
-            alt: "Pályáztatás landing page: finding the grant that fits your company",
+            src: "/projects/cegvarazs.webp",
+            alt: "Cégvarázs landing page: from the first interview to a working system in one month",
           },
         },
         {

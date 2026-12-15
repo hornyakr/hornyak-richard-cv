@@ -288,16 +288,16 @@ export const hu: CV = {
       intro: "Megrendelőknek készült és saját munkák, amelyek élőben megnézhetők.",
       projects: [
         {
-          title: "Pályáztatás",
-          tagline: "Pályázatfigyelő és ügyfélkezelő rendszer",
-          context: "Megrendelői projekt, 2026 decemberétől",
+          title: "Cégvarázs",
+          tagline: "Szolgáltatói oldal és belső CRM, Winzarddal gyártva",
+          context: "Saját projekt, 2026 decemberétől",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
-            "Belső alkalmazás egy pályázatíró cégcsoportnak: kiírt pályázatokhoz keres illő cégeket, megkeresi őket, méri az eredményt, és projektet indít. Az üzleti specifikáció a Winzard Tervezőjében készült, az alkalmazás a Winzard moduljaiból épül; a nyilvános oldal interaktívan mutatja be, hogyan lesz a kiírásból beadott pályázat.",
+            "Dokumentációt, folyamatfejlesztést, digitalizációt és egyedi szoftvert kínáló oldal, mögötte saját, folyamatosan bővülő ügyviteli rendszerrel. A CRM az érdeklődőtől az igényfelmérésen és az ajánlaton át a szerződésig és a projektig követi az ügyfelet, pályázatfigyeléssel, cégadatokkal és kampányokkal.",
           link: { label: "palyaztatas-uat.vercel.app", href: "https://palyaztatas-uat.vercel.app" },
           image: {
-            src: "/projects/palyaztatas.webp",
-            alt: "A Pályáztatás nyitóoldala: „Megkeressük a pályázatot, amely a cégére illik”",
+            src: "/projects/cegvarazs.webp",
+            alt: "A Cégvarázs nyitóoldala: „Az első interjútól a működő rendszerig egy hónap”",
           },
         },
         {
