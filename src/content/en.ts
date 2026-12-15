@@ -320,7 +320,7 @@ export const en: CV = {
           tags: ["HTML", "CSS", "JavaScript", "No framework"],
           description:
             "A new responsive site that keeps the old content and URL structure, so existing links keep working. Vanilla HTML, CSS and JavaScript without a framework; a custom build script generates the pages, the sitemap and structured data, with legal notice, privacy and accessibility statements.",
-          link: { label: "cityplan-demo.vercel.app", href: "https://cityplan-demo.vercel.app" },
+          link: { label: "cityplan.hu", href: "https://cityplan.hu" },
           image: {
             src: "/projects/cityplan.webp",
             alt: "CityPlan landing page: regional and urban development and planning",
