@@ -294,7 +294,7 @@ export const en: CV = {
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
             "A website offering documentation, process improvement, digitalisation and custom software, backed by its own, continuously growing business system. The CRM follows each client from lead through needs assessment and offer to contract and project, with grant monitoring, company data and campaigns.",
-          link: { label: "palyaztatas-uat.vercel.app", href: "https://palyaztatas-uat.vercel.app" },
+          link: { label: "cegvarazs-uat.vercel.app", href: "https://cegvarazs-uat.vercel.app" },
           image: {
             src: "/projects/cegvarazs.webp",
             alt: "Cégvarázs landing page: from the first interview to a working system in one month",

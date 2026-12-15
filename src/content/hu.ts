@@ -294,7 +294,7 @@ export const hu: CV = {
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
             "Dokumentációt, folyamatfejlesztést, digitalizációt és egyedi szoftvert kínáló oldal, mögötte saját, folyamatosan bővülő ügyviteli rendszerrel. A CRM az érdeklődőtől az igényfelmérésen és az ajánlaton át a szerződésig és a projektig követi az ügyfelet, pályázatfigyeléssel, cégadatokkal és kampányokkal.",
-          link: { label: "palyaztatas-uat.vercel.app", href: "https://palyaztatas-uat.vercel.app" },
+          link: { label: "cegvarazs-uat.vercel.app", href: "https://cegvarazs-uat.vercel.app" },
           image: {
             src: "/projects/cegvarazs.webp",
             alt: "A Cégvarázs nyitóoldala: „Az első interjútól a működő rendszerig egy hónap”",
