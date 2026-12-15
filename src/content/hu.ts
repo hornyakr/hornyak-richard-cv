@@ -327,6 +327,19 @@ export const hu: CV = {
           },
         },
         {
+          title: "Quiz Star",
+          tagline: "Kvízmesteri pult élő ponttáblával",
+          context: "Echobase Kft.",
+          tags: ["React", "TypeScript", "Vite", "Redux Toolkit", "Tailwind CSS"],
+          description:
+            "Böngészőben futó alkalmazás iskolai, céges és baráti kvízestekhez. A kvízmester összeállítja a kérdéseket, felveszi a csapatokat és pontoz; a ponttábla külön lapon kivetíthető, és a pontozással együtt frissül. Egy játék több játékmenetben, más-más csapatokkal is lejátszható.",
+          link: { label: "quizstar.ebtest.hu", href: "https://quizstar.ebtest.hu" },
+          image: {
+            src: "/projects/quizstar.webp",
+            alt: "A Quiz Star nyitóoldala: „Üdv a Quiz Star Világában”",
+          },
+        },
+        {
           title: "Ingatlan Portál",
           tagline: "Publikus portál és belső CRM-koncepció",
           context: "Saját projekt",
