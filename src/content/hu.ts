@@ -136,7 +136,7 @@ export const hu: CV = {
   profile: {
     lead: "Technical Business Analyst vagyok, web- és low-code fejlesztői háttérrel, öt év tapasztalattal ügyviteli, iratkezelési és belső vállalati rendszerek, valamint webalkalmazások területén.",
     body: [
-      "Megrendelői interjúkon és egyeztetéseken felmérem és pontosítom az üzleti igényeket, funkcionális specifikációt, folyamat- és adatmodellt készítek, majd a megoldást átadom a fejlesztőcsapatnak, vagy magam valósítom meg: jelenleg JavaScript-alapú low-code keretrendszerben SQL-lel, MongoDB-vel és REST API-integrációkkal, korábban PHP/Symfony és JavaScript környezetben fejlesztettem.",
+      "Megrendelői interjúkon és egyeztetéseken felmérem és pontosítom az üzleti igényeket, funkcionális specifikációt, folyamat- és adatmodellt készítek, majd a megoldást átadom a fejlesztőcsapatnak, vagy magam valósítom meg: legutóbb JavaScript-alapú low-code keretrendszerben SQL-lel, MongoDB-vel és REST API-integrációkkal, korábban PHP/Symfony és JavaScript környezetben fejlesztettem.",
       "Több projektet a felméréstől az átadásig én terveztem és valósítottam meg.",
     ],
     aiNote:
@@ -178,14 +178,14 @@ export const hu: CV = {
       role: "Technical Business Analyst / Low-code fejlesztő",
       period: "2024 – 2026",
       summary:
-        "Megrendelői interjúkon és egyeztetéseken mérem fel iratkezelési, ügyviteli és belső vállalati rendszerek igényeit; eddig 2 ügyfél- és 2 belső projektben dolgoztam.",
+        "Megrendelői interjúkon és egyeztetéseken mértem fel iratkezelési, ügyviteli és belső vállalati rendszerek igényeit; 2 ügyfél- és 2 belső projektben dolgoztam.",
       highlights: [
-        "Funkcionális specifikációt, adatmodell-leírást és elfogadási kritériumokat készítek; a feladatokat Jira-backlogban kezelem, és agilis (Scrum) keretben adom át a fejlesztőcsapatnak.",
-        "Domain- és relációs adatmodelleket, státuszfolyamatokat, jogosultsági szabályokat és felhasználói felületeket tervezek (Figma, draw.io).",
-        "A cég saját fejlesztésű, JavaScript-alapú low-code keretrendszerében űrlapokat, workflow-kat és üzleti logikát implementálok; SQL- és MongoDB-lekérdezéseket írok.",
-        "REST API-integrációkat mérek fel, implementálok és kötök be; egy hatósági rendszerben az iratkezelést REST API-n keresztül integráltam.",
-        "Tesztelem a keretrendszert, javítási és fejlesztési javaslatokat teszek rá, majd ellenőrzöm a javításokat.",
-        "Megrendelői bemutatókat tartok, technikai egyeztetéseket folytatok a partnerekkel, és támogatom a tesztelést és a felhasználói elfogadást (UAT).",
+        "Funkcionális specifikációt, adatmodell-leírást és elfogadási kritériumokat készítettem; a feladatokat Jira-backlogban kezeltem, és agilis (Scrum) keretben adtam át a fejlesztőcsapatnak.",
+        "Domain- és relációs adatmodelleket, státuszfolyamatokat, jogosultsági szabályokat és felhasználói felületeket terveztem (Figma, draw.io).",
+        "A cég saját fejlesztésű, JavaScript-alapú low-code keretrendszerében űrlapokat, workflow-kat és üzleti logikát implementáltam; SQL- és MongoDB-lekérdezéseket írtam.",
+        "REST API-integrációkat mértem fel, implementáltam és kötöttem be, köztük egy hatósági rendszer iratkezelését.",
+        "Teszteltem a keretrendszert, javítási és fejlesztési javaslatokat tettem rá, majd ellenőriztem a javításokat.",
+        "Megrendelői bemutatókat tartottam, technikai egyeztetéseket folytattam a partnerekkel, és támogattam a tesztelést és a felhasználói elfogadást (UAT).",
       ],
     },
     {
@@ -196,7 +196,7 @@ export const hu: CV = {
         "Webalkalmazások üzleti koncepcióját és rendszertervét dolgoztam ki; az igényeket fejlesztési feladatokra bontottam és priorizáltam.",
       highlights: [
         "Fejlesztőként a megvalósításban is dolgoztam: webalkalmazások funkcióit kódoltam PHP, Symfony, Twig, JavaScript és HTML környezetben.",
-        "A QuizStar pontozórendszert működő frontend-alkalmazásként fejlesztettem le ViteJS-sel, helyi környezetben futtatva.",
+        "A Quiz Star kvíz- és pontozóalkalmazást én fejlesztettem React, TypeScript és Vite alapon.",
         "Startup- és innovációs projektekhez üzleti terveket, prototípusokat, MVP-ket és pitch anyagokat készítettem; a PropSetNet értékesítési webalkalmazás tervét egyetemi startup-program keretében 5–10 befektető előtt mutattam be.",
       ],
       references: [

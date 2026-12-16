@@ -136,7 +136,7 @@ export const en: CV = {
   profile: {
     lead: "Technical Business Analyst with a web and low-code development background and five years of experience in business administration, document management and internal enterprise systems, as well as web applications.",
     body: [
-      "Through client interviews and meetings I elicit and refine business requirements, produce functional specifications, process and data models, and then either hand the solution over to the development team or build it myself: currently in a JavaScript-based low-code framework with SQL, MongoDB and REST API integrations, previously in PHP/Symfony and JavaScript.",
+      "Through client interviews and meetings I elicit and refine business requirements, produce functional specifications, process and data models, and then either hand the solution over to the development team or build it myself: most recently in a JavaScript-based low-code framework with SQL, MongoDB and REST API integrations, previously in PHP/Symfony and JavaScript.",
       "I have designed and delivered several projects from discovery to handover.",
     ],
     aiNote:
@@ -178,14 +178,14 @@ export const en: CV = {
       role: "Technical Business Analyst / Low-code Developer",
       period: "2024 – 2026",
       summary:
-        "Gather requirements for document management, business administration and internal enterprise systems through client interviews and meetings; worked on 2 client and 2 internal projects to date.",
+        "Gathered requirements for document management, business administration and internal enterprise systems through client interviews and meetings; worked on 2 client and 2 internal projects.",
       highlights: [
-        "Write functional specifications, data model descriptions and acceptance criteria; manage tasks in a Jira backlog and hand them over to the development team within an agile (Scrum) framework.",
-        "Design domain and relational data models, status workflows, permission rules and user interfaces (Figma, draw.io).",
-        "Implement forms, workflows and business logic in the company’s in-house, JavaScript-based low-code framework, and write SQL and MongoDB queries.",
-        "Assess, implement and connect REST API integrations; integrated document management via a REST API in a public-authority system.",
-        "Test the framework, propose fixes and improvements to it, and verify the fixes.",
-        "Run client demos, hold technical meetings with partners, and support testing and user acceptance (UAT).",
+        "Wrote functional specifications, data model descriptions and acceptance criteria; managed tasks in a Jira backlog and handed them over to the development team within an agile (Scrum) framework.",
+        "Designed domain and relational data models, status workflows, permission rules and user interfaces (Figma, draw.io).",
+        "Implemented forms, workflows and business logic in the company’s in-house, JavaScript-based low-code framework, and wrote SQL and MongoDB queries.",
+        "Assessed, implemented and connected REST API integrations; integrated document management via a REST API in a public-authority system.",
+        "Tested the framework, proposed fixes and improvements to it, and verified the fixes.",
+        "Ran client demos, held technical meetings with partners, and supported testing and user acceptance (UAT).",
       ],
     },
     {
@@ -196,7 +196,7 @@ export const en: CV = {
         "Developed the business concept and system design of web applications; broke requirements down into development tasks and prioritised them.",
       highlights: [
         "Also worked on implementation as a developer, coding web application features in PHP, Symfony, Twig, JavaScript and HTML.",
-        "Built the QuizStar scoring system as a working front-end application with ViteJS, running in a local environment.",
+        "Developed the Quiz Star quiz and scoring application with React, TypeScript and Vite.",
         "Prepared business plans, prototypes, MVPs and pitch decks for startup and innovation projects; presented the plan for PropSetNet, a sales web application, to 5–10 investors as part of a university startup programme.",
       ],
       references: [
