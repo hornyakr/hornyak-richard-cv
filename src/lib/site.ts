@@ -19,7 +19,7 @@ export const pageTitle = (cv: CV) => `${cv.name} – ${cv.role}`;
 export const pageDescription = (cv: CV) => plainText(cv.metaDescription);
 
 /** A tartalom utolsó érdemi frissítése (sitemap, strukturált adat). Tartalomváltozáskor léptetendő. */
-export const contentUpdated = "2026-12-15";
+export const contentUpdated = "2026-12-16";
 
 /** hreflang-alternatívák: minden nyelv a saját útvonalán, x-default a magyar. */
 export const languageAlternates: Record<string, string> = {
