@@ -37,8 +37,7 @@ export const en: CV = {
       label: "Projects",
       eyebrow: "Selected projects and portfolio",
       title: "Projects and portfolio",
-      intro:
-        "The focus is on the new direction: an AI-driven workflow grounded in professional rules, and specification-driven application production.",
+      intro: "Client and internal projects, personal products, and client work you can view live.",
     },
     tools: {
       id: "tools",
@@ -70,8 +69,8 @@ export const en: CV = {
     themeLightTitle: "Light theme",
     languageSwitcher: "Language",
     workflowTitle: "Workflow",
-    workflowBadge: "rule-driven AI",
-    aiAsideLabel: "AI-driven workflow",
+    workflowBadge: "rule-driven",
+    aiAsideLabel: "Rule-driven workflow",
     aiAsideEyebrow: "New direction",
     aiAsideLink: "AI Workbench and Winzard →",
     references: "References:",
@@ -79,6 +78,19 @@ export const en: CV = {
     privateRepo: "Private repository",
     tagsLabel: "Technologies and roles",
     projectCount: "{count} projects",
+    numberWords: [
+      "zero",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+    ],
     scrollHint: "keep scrolling →",
     languagesTitle: "Languages",
     otherTitle: "Other",
@@ -102,7 +114,7 @@ export const en: CV = {
   metaDescription:
     "Technical Business Analyst with a web and low-code background: requirements, functional specifications, BPMN/UML models and delivery. Projects and client work.",
   valueProposition:
-    "I elicit and refine business requirements, produce functional specifications, process and data models, and then either hand the solution over to the development team or build it myself.",
+    "I turn business needs into precise specifications, process and data models, then hand the plan to the development team or build it myself.",
   stats: [
     {
       value: "5 years",
@@ -111,19 +123,19 @@ export const en: CV = {
         "business administration, document management and internal enterprise systems, web applications",
     },
     {
-      value: "2 + 2",
-      label: "client and internal projects",
-      detail: "at Spartan Code Zrt., from discovery to handover",
+      value: "16",
+      label: "projects",
+      detail: "seven client, five internal and four personal",
     },
     {
       value: "REST API",
       label: "document management integration",
-      detail: "document management integrated via a REST API in a public-authority system",
+      detail: "in two public-authority systems, in line with the law",
     },
     {
-      value: "4,500+",
-      label: "commits on Winzard Platform",
-      detail: "670+ merged PRs on my own application production platform",
+      value: "1,100+",
+      label: "merged PRs on GitHub",
+      detail: "over seven thousand commits, PR-based work with CI checks",
     },
   ],
   workflowSteps: [
@@ -136,17 +148,17 @@ export const en: CV = {
   profile: {
     lead: "Technical Business Analyst with a web and low-code development background and five years of experience in business administration, document management and internal enterprise systems, as well as web applications.",
     body: [
-      "Through client interviews and meetings I elicit and refine business requirements, produce functional specifications, process and data models, and then either hand the solution over to the development team or build it myself: most recently in a JavaScript-based low-code framework with SQL, MongoDB and REST API integrations, previously in PHP/Symfony and JavaScript.",
-      "I have designed and delivered several projects from discovery to handover.",
+      "I uncover business needs in client interviews and turn them into functional specifications, process and data models. I then hand the plan to the development team or develop it myself: most recently in a JavaScript-based low-code framework with SQL, MongoDB and REST APIs, previously in PHP/Symfony and JavaScript.",
+      "I have taken several projects from the first interview to go-live on my own.",
     ],
     aiNote:
-      "I work with a self-built, AI-driven workflow grounded in professional rules, which makes my work more accurate and efficient from specification to testing.",
+      "I use AI tools within a self-built workflow grounded in professional rules: they work to my rules, and I review and approve the result at every step.",
   },
   competencies: [
     {
       title: "Requirements elicitation",
       description:
-        "Client interviews and meetings, requirements breakdown, acceptance criteria, backlog management.",
+        "Interviews and meetings, requirements breakdown, acceptance criteria, backlog management.",
     },
     {
       title: "Specification",
@@ -165,7 +177,7 @@ export const en: CV = {
     {
       title: "Implementation",
       description:
-        "JavaScript, SQL, MongoDB, REST API integrations, low-code workflows; previously PHP/Symfony, React.",
+        "JavaScript, SQL, MongoDB, REST APIs, low-code workflows; previously PHP/Symfony, React.",
     },
     {
       title: "Handover and testing",
@@ -178,14 +190,14 @@ export const en: CV = {
       role: "Technical Business Analyst / Low-code Developer",
       period: "2024 – 2026",
       summary:
-        "Gathered requirements for document management, business administration and internal enterprise systems through client interviews and meetings; worked on 2 client and 2 internal projects.",
+        "Uncovered requirements for document management, business administration and internal enterprise systems with clients; worked on two client and two internal projects.",
       highlights: [
         "Wrote functional specifications, data model descriptions and acceptance criteria; managed tasks in a Jira backlog and handed them over to the development team within an agile (Scrum) framework.",
         "Designed domain and relational data models, status workflows, permission rules and user interfaces (Figma, draw.io).",
-        "Implemented forms, workflows and business logic in the company’s in-house, JavaScript-based low-code framework, and wrote SQL and MongoDB queries.",
-        "Assessed, implemented and connected REST API integrations; integrated document management via a REST API in a public-authority system.",
-        "Tested the framework, proposed fixes and improvements to it, and verified the fixes.",
-        "Ran client demos, held technical meetings with partners, and supported testing and user acceptance (UAT).",
+        "Built forms, workflows and business logic in the company’s in-house, JavaScript-based low-code framework, and wrote SQL and MongoDB queries.",
+        "Designed and connected REST API links; set up full, legally compliant document management in two public-authority systems.",
+        "Tested the framework, reported bugs and suggested improvements, then verified the fixes.",
+        "Gave client demos, discussed technical questions with partners, and supported user acceptance testing (UAT).",
       ],
     },
     {
@@ -193,11 +205,11 @@ export const en: CV = {
       role: "Web Developer and Business Planner",
       period: "2021 – 2024",
       summary:
-        "Developed the business concept and system design of web applications; broke requirements down into development tasks and prioritised them.",
+        "Developed the business concept and system design of web applications, broke requirements down into development tasks and prioritised them. Took part in three client and three internal projects.",
       highlights: [
-        "Also worked on implementation as a developer, coding web application features in PHP, Symfony, Twig, JavaScript and HTML.",
-        "Developed the Quiz Star quiz and scoring application with React, TypeScript and Vite.",
-        "Prepared business plans, prototypes, MVPs and pitch decks for startup and innovation projects; presented the plan for PropSetNet, a sales web application, to 5–10 investors as part of a university startup programme.",
+        "Also took on development, coding features in PHP, Symfony, Twig, JavaScript and HTML.",
+        "Wrote the Quiz Star quiz and scoring application with React, TypeScript and Vite.",
+        "Prepared business plans, prototypes, MVPs and pitch decks for startup and innovation projects; presented the plan for PropSetNet, a sales web application, to five to ten investors as part of a university startup programme.",
       ],
       references: [
         { label: "quizstar.ebtest.hu", href: "https://quizstar.ebtest.hu" },
@@ -240,14 +252,14 @@ export const en: CV = {
         },
         {
           title: "Winzard Platform",
-          tagline: "Specification-Driven Application Production, from Discovery to Release",
+          tagline: "Specification-Driven Application Production, from Interview to Release",
           context: "Personal project, since July 2026",
           tags: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "Docker"],
           description:
             "The Winzard production pipeline and the Planner have merged into one platform with five subsystems: Planner, Production, Client Portal, Admin and Ticket Centre. In the Planner, the business specification is built from interviews in eleven approved phases; Production then generates the data model, permissions, workflows and tests from it in a verified way.",
           metrics: [
-            { value: "4,500+", label: "commits" },
-            { value: "670+", label: "merged PRs" },
+            { value: "5,000+", label: "commits" },
+            { value: "830+", label: "merged PRs" },
             { value: "5", label: "subsystems in one platform" },
             { value: "34 h", label: "fastest discovery" },
           ],
@@ -262,7 +274,7 @@ export const en: CV = {
     {
       id: "client",
       title: "Client and internal projects",
-      intro: "Business analysis, design and delivery at Spartan Code Zrt.",
+      intro: "Business analysis, design and development at Spartan Code Zrt.",
       projects: [
         {
           title: "Public-Authority Case Management System",
@@ -270,15 +282,23 @@ export const en: CV = {
           context: "Spartan Code Zrt., client project",
           tags: ["Business analysis", "Document management", "REST API integration"],
           description:
-            "Large-scale public-authority case management system with several subsystems: a public client portal (also serving clients abroad) and an internal caseworker system. I mapped document management to the business requirements and integrated it via a REST API, so it follows each case across every subsystem.",
+            "Large-scale public-authority case management system with several subsystems: a public client portal (also serving clients abroad) and an internal caseworker interface. I mapped document management to the business requirements and connected it through a REST API, so each case can be followed across every subsystem.",
+        },
+        {
+          title: "School-Leaving Exam Registry",
+          tagline: "Education Sector, Confidential Data",
+          context: "Spartan Code Zrt., client project",
+          tags: ["Low-code", "Document management", "Legal compliance"],
+          description:
+            "A registry for confidential school-leaving (matura) exam data, which I built in the company’s low-code framework. Document management is fully connected to it, in line with the applicable law.",
         },
         {
           title: "Project Planning Support System",
-          tagline: "Independent design and delivery",
+          tagline: "Independent design and development",
           context: "Spartan Code Zrt.",
           tags: ["Business analysis", "System design"],
           description:
-            "A system for the structured registration of projects, applications and system components, which I designed and delivered from discovery to handover. It automatically generates documentation and diagrams from the recorded data.",
+            "A structured registry of projects, applications and system components, which I designed and built from start to finish. Documentation and diagrams are generated automatically from the recorded data.",
         },
       ],
     },
@@ -306,7 +326,7 @@ export const en: CV = {
           context: "Client website, 2026",
           tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel Blob"],
           description:
-            "I migrated the full content of the old static site (93 paintings and 301 further works) to a new bilingual site, redirecting every old URL. Visitors can make an offer on a painting, buy it or commission a new one; the painter manages offers, orders and images in his own Studio back office.",
+            "I migrated the full content of the old static site (ninety-three paintings and three hundred and one further works) to a new bilingual site, redirecting every old URL. Visitors can make an offer on a painting, buy it or commission a new one; the painter manages offers, orders and images in his own Studio back office.",
           link: { label: "siposferenc-web.vercel.app", href: "https://siposferenc-web.vercel.app" },
           image: {
             src: "/projects/sipos-ferenc.webp",
@@ -359,17 +379,6 @@ export const en: CV = {
     },
   ],
   tools: [
-    {
-      title: "AI and automation",
-      items: [
-        "Claude Code",
-        "Codex",
-        "MCP servers",
-        "Rule-driven orchestration of AI agents",
-        "GitHub Actions",
-      ],
-      emphasis: true,
-    },
     { title: "Analysis and design", items: ["Jira", "Confluence", "Figma", "draw.io"] },
     { title: "Methodology", items: ["Agile / Scrum", "BPMN", "UML", "UAT"] },
     {
@@ -382,6 +391,16 @@ export const en: CV = {
         "In-house low-code framework",
         "Git",
         "Postman",
+      ],
+    },
+    {
+      title: "AI and automation",
+      items: [
+        "Claude Code",
+        "Codex",
+        "MCP servers",
+        "Rule-driven, reviewed use of AI",
+        "GitHub Actions",
       ],
     },
     {

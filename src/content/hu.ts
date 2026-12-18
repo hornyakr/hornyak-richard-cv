@@ -39,7 +39,7 @@ export const hu: CV = {
       eyebrow: "Kiemelt projektek",
       title: "Projektek és portfólió",
       intro:
-        "A hangsúly az új irányon: szakmai szabályokra épülő, AI-vezérelt munkafolyamat és specifikációvezérelt alkalmazásgyártás.",
+        "Ügyfél- és belső projektek, saját fejlesztések és élőben megnézhető referenciamunkák.",
     },
     tools: {
       id: "eszkozok",
@@ -71,8 +71,8 @@ export const hu: CV = {
     themeLightTitle: "Világos téma",
     languageSwitcher: "Nyelv",
     workflowTitle: "Munkafolyamat",
-    workflowBadge: "szabályvezérelt AI",
-    aiAsideLabel: "AI-vezérelt munkafolyamat",
+    workflowBadge: "szabályvezérelt",
+    aiAsideLabel: "Szabályvezérelt munkafolyamat",
     aiAsideEyebrow: "Új irány",
     aiAsideLink: "AI Workbench és Winzard →",
     references: "Referenciák:",
@@ -80,6 +80,19 @@ export const hu: CV = {
     privateRepo: "Privát repó",
     tagsLabel: "Technológiák és szerepek",
     projectCount: "{count} projekt",
+    numberWords: [
+      "nulla",
+      "egy",
+      "két",
+      "három",
+      "négy",
+      "öt",
+      "hat",
+      "hét",
+      "nyolc",
+      "kilenc",
+      "tíz",
+    ],
     scrollHint: "görgessen tovább →",
     languagesTitle: "Nyelvtudás",
     otherTitle: "Egyéb",
@@ -103,7 +116,7 @@ export const hu: CV = {
   metaDescription:
     "Technical Business Analyst web- és low-code fejlesztői háttérrel: igényfelmérés, specifikáció, BPMN/UML-modellezés és megvalósítás. Referenciák és projektek.",
   valueProposition:
-    "Felmérem és pontosítom az üzleti igényeket, funkcionális specifikációt, folyamat- és adatmodellt készítek, majd a megoldást átadom a fejlesztőcsapatnak, vagy magam valósítom meg.",
+    "Az üzleti igényekből pontos specifikációt, folyamat- és adatmodellt készítek, a kész tervet pedig átadom a fejlesztőcsapatnak, vagy magam építem meg.",
   stats: [
     {
       value: "5 év",
@@ -111,19 +124,19 @@ export const hu: CV = {
       detail: "ügyviteli, iratkezelési és belső vállalati rendszerek, webalkalmazások",
     },
     {
-      value: "2 + 2",
-      label: "ügyfél- és belső projekt",
-      detail: "a Spartan Code Zrt.-nél, felméréstől az átadásig",
+      value: "16",
+      label: "projekt",
+      detail: "hét megrendelői, öt belső és négy saját",
     },
     {
       value: "REST API",
       label: "iratkezelés-integráció",
-      detail: "egy hatósági rendszer iratkezelése REST API-n keresztül",
+      detail: "két hatósági rendszerben, a jogszabályi előírások szerint",
     },
     {
-      value: "4 500+",
-      label: "commit a Winzard Platformon",
-      detail: "670+ elfogadott PR a saját alkalmazásgyártó platformon",
+      value: "1 100+",
+      label: "beolvasztott PR a GitHubon",
+      detail: "több mint hétezer commit, PR-alapú munka CI-ellenőrzéssel",
     },
   ],
   workflowSteps: [
@@ -136,17 +149,17 @@ export const hu: CV = {
   profile: {
     lead: "Technical Business Analyst vagyok, web- és low-code fejlesztői háttérrel, öt év tapasztalattal ügyviteli, iratkezelési és belső vállalati rendszerek, valamint webalkalmazások területén.",
     body: [
-      "Megrendelői interjúkon és egyeztetéseken felmérem és pontosítom az üzleti igényeket, funkcionális specifikációt, folyamat- és adatmodellt készítek, majd a megoldást átadom a fejlesztőcsapatnak, vagy magam valósítom meg: legutóbb JavaScript-alapú low-code keretrendszerben SQL-lel, MongoDB-vel és REST API-integrációkkal, korábban PHP/Symfony és JavaScript környezetben fejlesztettem.",
-      "Több projektet a felméréstől az átadásig én terveztem és valósítottam meg.",
+      "Megrendelői interjúkon tárom fel az üzleti igényeket, ezekből funkcionális specifikációt, folyamat- és adatmodellt készítek. A tervet átadom a fejlesztőcsapatnak, vagy magam fejlesztem le: legutóbb JavaScript-alapú low-code keretrendszerben, SQL-lel, MongoDB-vel és REST API-kkal, korábban PHP/Symfony és JavaScript környezetben.",
+      "Több projektet az első interjútól az élesítésig egyedül vittem végig.",
     ],
     aiNote:
-      "Saját fejlesztésű, szakmai szabályokra épülő AI-vezérelt munkafolyamattal dolgozom, amely a specifikációtól a tesztelésig pontosabbá és hatékonyabbá teszi a munkámat.",
+      "Saját fejlesztésű, szakmai szabályokra épülő munkafolyamatban használok AI-eszközöket: a szabályaim szerint dolgoznak, az eredményt minden lépésben én ellenőrzöm és hagyom jóvá.",
   },
   competencies: [
     {
       title: "Igényfelmérés",
       description:
-        "Megrendelői interjúk és egyeztetések, követelménybontás, elfogadási kritériumok, backlog-kezelés.",
+        "Interjúk és egyeztetések, követelménybontás, elfogadási kritériumok, backlog-kezelés.",
     },
     {
       title: "Specifikáció",
@@ -165,7 +178,7 @@ export const hu: CV = {
     {
       title: "Megvalósítás",
       description:
-        "JavaScript, SQL, MongoDB, REST API-integrációk, low-code workflow-k; korábban PHP/Symfony, React.",
+        "JavaScript, SQL, MongoDB, REST API-k, low-code workflow-k; korábban PHP/Symfony, React.",
     },
     {
       title: "Átadás és tesztelés",
@@ -178,14 +191,14 @@ export const hu: CV = {
       role: "Technical Business Analyst / Low-code fejlesztő",
       period: "2024 – 2026",
       summary:
-        "Megrendelői interjúkon és egyeztetéseken mértem fel iratkezelési, ügyviteli és belső vállalati rendszerek igényeit; 2 ügyfél- és 2 belső projektben dolgoztam.",
+        "Iratkezelési, ügyviteli és belső vállalati rendszerek igényeit tártam fel a megrendelőkkel; két megrendelői és két belső projektben dolgoztam.",
       highlights: [
         "Funkcionális specifikációt, adatmodell-leírást és elfogadási kritériumokat készítettem; a feladatokat Jira-backlogban kezeltem, és agilis (Scrum) keretben adtam át a fejlesztőcsapatnak.",
         "Domain- és relációs adatmodelleket, státuszfolyamatokat, jogosultsági szabályokat és felhasználói felületeket terveztem (Figma, draw.io).",
-        "A cég saját fejlesztésű, JavaScript-alapú low-code keretrendszerében űrlapokat, workflow-kat és üzleti logikát implementáltam; SQL- és MongoDB-lekérdezéseket írtam.",
-        "REST API-integrációkat mértem fel, implementáltam és kötöttem be, köztük egy hatósági rendszer iratkezelését.",
-        "Teszteltem a keretrendszert, javítási és fejlesztési javaslatokat tettem rá, majd ellenőriztem a javításokat.",
-        "Megrendelői bemutatókat tartottam, technikai egyeztetéseket folytattam a partnerekkel, és támogattam a tesztelést és a felhasználói elfogadást (UAT).",
+        "A cég saját, JavaScript-alapú low-code keretrendszerében űrlapokat, workflow-kat és üzleti logikát fejlesztettem; SQL- és MongoDB-lekérdezéseket írtam.",
+        "REST API-kapcsolatokat terveztem és kötöttem be; két hatósági rendszerben teljes körű, jogszabálynak megfelelő iratkezelést alakítottam ki.",
+        "Teszteltem a keretrendszert, hibákat és fejlesztési javaslatokat jeleztem, majd ellenőriztem a javításokat.",
+        "Bemutatókat tartottam a megrendelőknek, technikai kérdésekben egyeztettem a partnerekkel, és támogattam a felhasználói elfogadást (UAT).",
       ],
     },
     {
@@ -193,11 +206,11 @@ export const hu: CV = {
       role: "Webfejlesztő és üzleti tervező",
       period: "2021 – 2024",
       summary:
-        "Webalkalmazások üzleti koncepcióját és rendszertervét dolgoztam ki; az igényeket fejlesztési feladatokra bontottam és priorizáltam.",
+        "Webalkalmazások üzleti koncepcióját és rendszertervét dolgoztam ki, az igényeket fejlesztési feladatokra bontottam és rangsoroltam. Három megrendelői és három belső projektben vettem részt.",
       highlights: [
-        "Fejlesztőként a megvalósításban is dolgoztam: webalkalmazások funkcióit kódoltam PHP, Symfony, Twig, JavaScript és HTML környezetben.",
-        "A Quiz Star kvíz- és pontozóalkalmazást én fejlesztettem React, TypeScript és Vite alapon.",
-        "Startup- és innovációs projektekhez üzleti terveket, prototípusokat, MVP-ket és pitch anyagokat készítettem; a PropSetNet értékesítési webalkalmazás tervét egyetemi startup-program keretében 5–10 befektető előtt mutattam be.",
+        "A fejlesztésből is kivettem a részem: PHP, Symfony, Twig, JavaScript és HTML környezetben kódoltam funkciókat.",
+        "A Quiz Star kvíz- és pontozóalkalmazást React, TypeScript és Vite alapon írtam meg.",
+        "Startup- és innovációs projektekhez üzleti terveket, prototípusokat, MVP-ket és pitch anyagokat készítettem; a PropSetNet értékesítési webalkalmazás tervét egyetemi startup-program keretében öt–tíz befektető előtt mutattam be.",
       ],
       references: [
         { label: "quizstar.ebtest.hu", href: "https://quizstar.ebtest.hu" },
@@ -240,14 +253,14 @@ export const hu: CV = {
         },
         {
           title: "Winzard Platform",
-          tagline: "Specifikációvezérelt alkalmazásgyártás, a felméréstől a kiadásig",
+          tagline: "Specifikációvezérelt alkalmazásgyártás az interjútól a kiadásig",
           context: "Saját projekt, 2026 júliusától",
           tags: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "Docker"],
           description:
             "A Winzard gyártási lánca és a Tervező egy platformba egyesült, öt alrendszerrel: Tervező, Gyártás, Megrendelői portál, Admin és Jegyközpont. A Tervezőben interjúkból, tizenegy jóváhagyott fázisban készül el az üzleti specifikáció; a Gyártás ebből ellenőrzötten állítja elő az adatmodellt, a jogosultságokat, a workflow-kat és a teszteket.",
           metrics: [
-            { value: "4 500+", label: "commit" },
-            { value: "670+", label: "elfogadott PR" },
+            { value: "5 000+", label: "commit" },
+            { value: "830+", label: "beolvasztott PR" },
             { value: "5", label: "alrendszer egy platformon" },
             { value: "34 óra", label: "a leggyorsabb felmérés" },
           ],
@@ -262,7 +275,7 @@ export const hu: CV = {
     {
       id: "client",
       title: "Ügyfél- és belső projektek",
-      intro: "A Spartan Code Zrt.-nél végzett üzleti elemzés, tervezés és megvalósítás.",
+      intro: "Üzleti elemzés, tervezés és fejlesztés a Spartan Code Zrt.-nél.",
       projects: [
         {
           title: "Hatósági ügyviteli rendszer",
@@ -270,15 +283,23 @@ export const hu: CV = {
           context: "Spartan Code Zrt., ügyfélprojekt",
           tags: ["Üzleti elemzés", "Iratkezelés", "REST API-integráció"],
           description:
-            "Nagyméretű hatósági ügyviteli rendszer több alrendszerrel: publikus ügyfélportál (külföldi ügyfeleknek is) és belső ügyintézői rendszer. Az iratkezelést az üzleti igényekhez igazítva képeztem le, és REST API-n keresztül integráltam a rendszerbe, így minden alrendszeren végigkíséri az ügyet.",
+            "Nagyméretű hatósági ügyviteli rendszer több alrendszerrel: publikus ügyfélportál (külföldi ügyfeleknek is) és belső ügyintézői felület. Az iratkezelést az üzleti igényekhez igazítva képeztem le, és REST API-n kapcsoltam a rendszerhez, így az ügy minden alrendszeren át követhető.",
+        },
+        {
+          title: "Érettségi-nyilvántartó rendszer",
+          tagline: "Oktatási ágazat, bizalmas adatkezelés",
+          context: "Spartan Code Zrt., ügyfélprojekt",
+          tags: ["Low-code", "Iratkezelés", "Jogszabályi megfelelés"],
+          description:
+            "Bizalmas érettségi adatok nyilvántartása, amelyet a cég low-code keretrendszerében építettem fel. Az iratkezelés teljes körűen, a vonatkozó jogszabályok szerint kapcsolódik hozzá.",
         },
         {
           title: "Projekttervezést támogató rendszer",
-          tagline: "Önálló tervezés és megvalósítás",
+          tagline: "Önálló tervezés és fejlesztés",
           context: "Spartan Code Zrt.",
           tags: ["Üzleti elemzés", "Rendszertervezés"],
           description:
-            "Projektek, alkalmazások és rendszerelemek strukturált nyilvántartására szolgáló rendszer, amelyet a felméréstől az átadásig én terveztem és valósítottam meg. A megoldás a rögzített adatokból automatikusan generál dokumentációt és diagramokat.",
+            "Projektek, alkalmazások és rendszerelemek strukturált nyilvántartása, amelyet elejétől végéig én terveztem és fejlesztettem. A rögzített adatokból automatikusan dokumentáció és diagramok készülnek.",
         },
       ],
     },
@@ -306,7 +327,7 @@ export const hu: CV = {
           context: "Megrendelői weboldal, 2026",
           tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel Blob"],
           description:
-            "A régi statikus oldal teljes tartalmát (93 festmény és 301 további munka) új, kétnyelvű oldalra költöztettem, a régi URL-ek átirányításával. A látogató ajánlatot tehet egy képre, megvásárolhatja, vagy egyedi képet rendelhet; a festő a saját Műterem-felületén kezeli az ajánlatokat, a rendeléseket és a képeket.",
+            "A régi statikus oldal teljes tartalmát (kilencvenhárom festmény és háromszázegy további munka) új, kétnyelvű oldalra költöztettem, a régi URL-ek átirányításával. A látogató ajánlatot tehet egy képre, megvásárolhatja, vagy egyedi képet rendelhet; a festő a saját Műterem-felületén kezeli az ajánlatokat, a rendeléseket és a képeket.",
           link: { label: "siposferenc-web.vercel.app", href: "https://siposferenc-web.vercel.app" },
           image: {
             src: "/projects/sipos-ferenc.webp",
@@ -359,17 +380,6 @@ export const hu: CV = {
     },
   ],
   tools: [
-    {
-      title: "AI és automatizálás",
-      items: [
-        "Claude Code",
-        "Codex",
-        "MCP-szerverek",
-        "AI-ágensek szabályvezérelt irányítása",
-        "GitHub Actions",
-      ],
-      emphasis: true,
-    },
     { title: "Elemzés és tervezés", items: ["Jira", "Confluence", "Figma", "draw.io"] },
     { title: "Módszertan", items: ["Agile / Scrum", "BPMN", "UML", "UAT"] },
     {
@@ -382,6 +392,16 @@ export const hu: CV = {
         "Saját fejlesztésű low-code keretrendszer",
         "Git",
         "Postman",
+      ],
+    },
+    {
+      title: "AI és automatizálás",
+      items: [
+        "Claude Code",
+        "Codex",
+        "MCP-szerverek",
+        "Szabályvezérelt, ellenőrzött AI-használat",
+        "GitHub Actions",
       ],
     },
     {

@@ -125,7 +125,11 @@ function ProjectsTrack() {
                   >
                     {item.group.featured && <SparkIcon className="mb-auto text-3xl text-accent" />}
                     <p className="eyebrow">
-                      {fill(cv.ui.projectCount, { count: item.group.projects.length })}
+                      {fill(cv.ui.projectCount, {
+                        count:
+                          cv.ui.numberWords[item.group.projects.length] ??
+                          item.group.projects.length,
+                      })}
                     </p>
                     <h3 className="mt-3 font-display text-3xl leading-tight font-semibold tracking-tight">
                       {item.group.title}
