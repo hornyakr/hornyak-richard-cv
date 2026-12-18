@@ -112,8 +112,6 @@ export type UiCopy = {
   opensInNewTab: string;
   themeToDark: string;
   themeToLight: string;
-  themeDarkTitle: string;
-  themeLightTitle: string;
   languageSwitcher: string;
   workflowTitle: string;
   workflowBadge: string;

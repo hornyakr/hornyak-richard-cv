@@ -67,8 +67,6 @@ export const hu: CV = {
     opensInNewTab: "(új lapon nyílik)",
     themeToDark: "Váltás sötét témára",
     themeToLight: "Váltás világos témára",
-    themeDarkTitle: "Sötét téma",
-    themeLightTitle: "Világos téma",
     languageSwitcher: "Nyelv",
     workflowTitle: "Munkafolyamat",
     workflowBadge: "szabályvezérelt",
@@ -415,7 +413,7 @@ export const hu: CV = {
     { title: "Elemzés és tervezés", items: ["Jira", "Confluence", "Figma", "draw.io"] },
     { title: "Módszertan", items: ["Agile / Scrum", "BPMN", "UML", "UAT"] },
     {
-      title: "Napi fejlesztés",
+      title: "Munkahelyi fejlesztés",
       items: [
         "JavaScript",
         "SQL",

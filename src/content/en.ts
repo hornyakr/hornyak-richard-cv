@@ -65,8 +65,6 @@ export const en: CV = {
     opensInNewTab: "(opens in a new tab)",
     themeToDark: "Switch to dark theme",
     themeToLight: "Switch to light theme",
-    themeDarkTitle: "Dark theme",
-    themeLightTitle: "Light theme",
     languageSwitcher: "Language",
     workflowTitle: "Workflow",
     workflowBadge: "rule-driven",
@@ -414,7 +412,7 @@ export const en: CV = {
     { title: "Analysis and design", items: ["Jira", "Confluence", "Figma", "draw.io"] },
     { title: "Methodology", items: ["Agile / Scrum", "BPMN", "UML", "UAT"] },
     {
-      title: "Daily development",
+      title: "Development at work",
       items: [
         "JavaScript",
         "SQL",

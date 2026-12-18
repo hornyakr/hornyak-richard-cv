@@ -39,6 +39,7 @@ export function ThemeToggle() {
   const { ui } = useContent().cv;
   const theme = useSyncExternalStore<Theme | null>(subscribe, readTheme, () => null);
   const next: Theme = theme === "dark" ? "light" : "dark";
+  const label = next === "dark" ? ui.themeToDark : ui.themeToLight;
 
   function toggle() {
     document.documentElement.dataset.theme = next;
@@ -53,8 +54,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={next === "dark" ? ui.themeToDark : ui.themeToLight}
-      title={next === "dark" ? ui.themeDarkTitle : ui.themeLightTitle}
+      aria-label={label}
+      // A súgó ugyanazt mondja, mint a név: a felolvasó így nem a régi állapotot jelenti be.
+      title={label}
       className="relative grid size-10 place-items-center overflow-hidden rounded-full border border-line bg-surface/70 text-ink transition-colors hover:border-line-strong hover:text-accent"
     >
       {theme === null ? (
