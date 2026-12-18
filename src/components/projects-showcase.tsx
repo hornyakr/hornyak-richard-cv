@@ -147,7 +147,8 @@ function ProjectsTrack() {
           </m.ul>
         </div>
 
-        <div className="section-shell mt-8 flex items-center gap-5">
+        {/* Csak vizuális állapotjelző: a csoportcímek a sávban címsorként is ott vannak. */}
+        <div className="section-shell mt-8 flex items-center gap-5" aria-hidden="true">
           <RollingText value={activeGroup} className="font-mono text-xs text-ink-muted" />
           <div className="relative h-px flex-1 overflow-hidden bg-line">
             <m.div

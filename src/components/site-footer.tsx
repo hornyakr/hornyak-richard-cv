@@ -44,14 +44,16 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <p>
           {cv.ui.builtWith}
           <span aria-hidden="true"> · </span>
-          <time dateTime={contentUpdated}>
+          <span className="sr-only">. </span>
+          {/* Sima szöveg: a <time> elemet a VoiceOver kétszer olvasta fel. */}
+          <span>
             {cv.ui.updated.replace(
               "{date}",
               new Intl.DateTimeFormat(cv.htmlLang, { dateStyle: "long", timeZone: "UTC" }).format(
                 new Date(contentUpdated),
               ),
             )}
-          </time>
+          </span>
         </p>
       </div>
     </footer>

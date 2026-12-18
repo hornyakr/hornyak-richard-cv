@@ -16,7 +16,7 @@ export const accessibilityEn: LegalDoc = {
       id: "conformance",
       title: "Conformance",
       paragraphs: [
-        "The site was built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 level AA. I checked it by self-assessment and automated testing (axe), in the light and dark themes and in Hungarian and English. This is not a certification by an independent expert.",
+        "The site was built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 level AA. I checked it by self-assessment, automated testing (axe) and with a screen reader (VoiceOver on macOS, Safari), in the light and dark themes and in Hungarian and English. This is not a certification by an independent expert.",
       ],
     },
     {
@@ -38,7 +38,6 @@ export const accessibilityEn: LegalDoc = {
       title: "Known limitations",
       paragraphs: [],
       items: [
-        "I have not yet fully tested the site with a screen reader (such as VoiceOver or NVDA).",
         "Project cover images are screenshots of the linked sites; their small text is only readable when zoomed. Each project is also described in text next to its image.",
       ],
     },

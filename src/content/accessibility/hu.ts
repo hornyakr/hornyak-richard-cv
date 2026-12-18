@@ -16,7 +16,7 @@ export const accessibilityHu: LegalDoc = {
       id: "megfeleles",
       title: "Megfelelőség",
       paragraphs: [
-        "Az oldal a Web Content Accessibility Guidelines (WCAG) 2.2 „AA” szintjének követelményei szerint készült. Az ellenőrzést önértékeléssel és automatikus vizsgálattal (axe) végeztem, világos és sötét témában, magyar és angol nyelven. Ez nem független szakértő által kiadott tanúsítás.",
+        "Az oldal a Web Content Accessibility Guidelines (WCAG) 2.2 „AA” szintjének követelményei szerint készült. Az ellenőrzést önértékeléssel, automatikus vizsgálattal (axe) és képernyőolvasóval (VoiceOver, macOS, Safari) végeztem, világos és sötét témában, magyar és angol nyelven. Ez nem független szakértő által kiadott tanúsítás.",
       ],
     },
     {
@@ -38,7 +38,6 @@ export const accessibilityHu: LegalDoc = {
       title: "Ismert korlátok",
       paragraphs: [],
       items: [
-        "Képernyőolvasóval (például VoiceOver vagy NVDA) még nem teszteltem teljes körűen az oldalt.",
         "A projektek nyitóképei a hivatkozott oldalak képernyőképei; a rajtuk lévő apró szövegek csak nagyítva olvashatók. A projektek leírása szövegesen is ott van mellettük.",
       ],
     },

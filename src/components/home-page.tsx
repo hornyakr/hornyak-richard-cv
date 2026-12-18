@@ -134,7 +134,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {group.emphasis && <SparkIcon className="text-sm text-accent" />}
                   {group.title}
                 </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                {/* role="list": a Safari a jelölő nélküli listát különben nem listaként olvassa fel. */}
+                <ul role="list" className="mt-4 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
