@@ -22,7 +22,7 @@ export const pageDescription = (cv: CV) => plainText(cv.metaDescription);
 export const contentUpdated = "2026-12-18";
 
 /** Az adatkezelési tájékoztató hatálybalépése (sitemap lastmod). */
-export const privacyUpdated = "2026-11-02";
+export const privacyUpdated = "2026-12-18";
 
 /**
  * A névalakok, amelyeken a személyt keresik: magyar és angol sorrend, ékezettel és anélkül.

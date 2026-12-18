@@ -8,7 +8,7 @@ export const privacyEn: PrivacyCopy = {
     "What data this site processes, for what purpose and on what legal basis, who receives it, and what your rights are.",
   eyebrow: "Privacy",
   title: "Privacy notice",
-  updated: "Effective: 2 November 2026",
+  updated: "Effective: 18 December 2026",
   intro:
     "Under Article 13 of the EU General Data Protection Regulation (GDPR), this notice explains what personal data I process when you use this website or contact me by email. The site uses no cookies.",
   sections: [
@@ -39,11 +39,12 @@ export const privacyEn: PrivacyCopy = {
       id: "device",
       title: "3. Settings stored on your device",
       paragraphs: [
-        "The site uses no cookies. At most two settings may be created in your browser's local storage (localStorage), and neither is sent to me or to any third party:",
+        "The site uses no cookies. At most three entries may be created in your browser's storage, and none of them is sent to me or to any third party:",
       ],
       items: [
-        "theme: your chosen light or dark theme; created only when you switch with the theme toggle.",
-        "analytics-consent: your decision on visitor statistics (accepted or declined), so you are not asked again on every visit.",
+        "theme (local storage, localStorage): your chosen light or dark theme; created only when you switch with the theme toggle.",
+        "analytics-consent (local storage, localStorage): your decision on visitor statistics (accepted or declined), so you are not asked again on every visit.",
+        "language-swap: when you switch language, which section of the page you were reading, so you can continue in the same place in the other language. It is created in session storage (sessionStorage), deleted when the new page loads, or at the latest when you close the browser tab; after four seconds it is no longer used.",
       ],
     },
     {
