@@ -27,7 +27,7 @@ export const accessibilityHu: LegalDoc = {
         "Minden funkció billentyűzettel is elérhető, a fókusz jól látható; az oldal elején „Ugrás a tartalomra” hivatkozás van.",
         "A szövegek kontrasztja mindkét témában legalább 4,5:1.",
         "A tartalom 320 képpont széles képernyőn és kétszeres betűméretnél is vízszintes görgetés nélkül olvasható.",
-        "Az égbolt, a portré és a munkafolyamat-kártya mozgása a lábléc „Animációk szüneteltetése” gombjával leállítható. Ha a készüléken be van kapcsolva a „mozgás csökkentése” beállítás, ezek az animációk el sem indulnak.",
+        "Az égbolt, a portré és a munkafolyamat-kártya mozgása a lábléc „Animációk szüneteltetése” gombjával leállítható; ilyenkor a téma- és a nyelvváltás is animáció nélkül, azonnal történik. Ha a készüléken be van kapcsolva a „mozgás csökkentése” beállítás, ezek az animációk el sem indulnak.",
         "A díszítő elemeket (égbolt, portré) a képernyőolvasók átugorják; a képeknek szöveges leírása van.",
         "Az oldal szerkezete címsorokkal és tájékozódási pontokkal (fejléc, menü, tartalom, lábléc) tagolt, a nyelv mindkét változatban jelölve van.",
         "A letölthető PDF-önéletrajz címkézett (tagged) PDF, a nyelv jelölésével.",

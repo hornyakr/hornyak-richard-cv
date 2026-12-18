@@ -284,6 +284,12 @@ html[data-sky="day"] main .text-accent {
   }
 }
 
+/* Szüneteltetett animációknál az égbolt azonnal vált, a színek és az elemek is vele együtt. */
+html[data-motion="paused"][data-sky],
+html[data-motion="paused"] body * {
+  transition: none !important;
+}
+
 /* Az átmenet alatt az elemek saját színátmenete kikapcsol, különben lemaradnak a változók mögött. */
 html[data-cycling] body *:not(.glow-spot) {
   transition-duration: 0s !important;
@@ -484,5 +490,12 @@ html[data-lang-arrived] .enter {
 
   ::view-transition-group(root) {
     animation-duration: 220ms;
+  }
+
+  /* Szüneteltetett animációknál a nyelvváltás áttűnés nélkül, azonnal cserél. */
+  html[data-motion="paused"]::view-transition-group(root),
+  html[data-motion="paused"]::view-transition-old(root),
+  html[data-motion="paused"]::view-transition-new(root) {
+    animation: none;
   }
 }

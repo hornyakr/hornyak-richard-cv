@@ -27,7 +27,7 @@ export const accessibilityEn: LegalDoc = {
         "Every function works with a keyboard, focus is clearly visible, and a “Skip to content” link sits at the top of the page.",
         "Text contrast is at least 4.5:1 in both themes.",
         "Content reads without horizontal scrolling on a 320-pixel-wide screen and at double text size.",
-        "The motion of the sky, the portrait and the workflow card can be stopped with “Pause animations” in the footer. If “reduce motion” is turned on in your device settings, these animations do not start at all.",
+        "The motion of the sky, the portrait and the workflow card can be stopped with “Pause animations” in the footer; theme and language changes then happen instantly, without animation. If “reduce motion” is turned on in your device settings, these animations do not start at all.",
         "Screen readers skip decorative elements (the sky and the portrait); images have text alternatives.",
         "The page is structured with headings and landmarks (header, navigation, main content, footer), and the language is marked in both versions.",
         "The downloadable PDF CV is a tagged PDF with its language marked.",

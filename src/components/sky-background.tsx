@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DaySky } from "@/components/day-sky";
 import { NightSky } from "@/components/night-sky";
 import { CYCLE_MS, type DayCycle } from "@/lib/day-cycle";
+import { stillMotion } from "@/lib/motion-pause";
 
 type Theme = "light" | "dark";
 
@@ -84,7 +85,8 @@ function Sky({ theme }: { theme: Theme }) {
 
     paint();
     if (state.dusk !== target) {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Csökkentett mozgásnál vagy szüneteltetett animációknál a téma azonnal vált.
+      if (stillMotion().matches) {
         frame = requestAnimationFrame(finish);
       } else {
         // Félbeszakított átmenetnél a nap ugyanazon az íven fordul vissza.
