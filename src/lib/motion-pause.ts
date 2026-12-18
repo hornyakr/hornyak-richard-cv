@@ -15,6 +15,15 @@ export const isMotionPaused = () => document.documentElement.dataset.motion === 
 
 export function setMotionPaused(paused: boolean) {
   const root = document.documentElement;
+  // A futó átmenetek (például egy témaváltás színei) azonnal a végükre ugranak: a Safari az
+  // átmenet kikapcsolásakor különben a félúton lévő színeket megtartaná.
+  if (paused && typeof document.getAnimations === "function") {
+    for (const animation of document.getAnimations()) {
+      if (typeof CSSTransition !== "undefined" && animation instanceof CSSTransition) {
+        animation.finish();
+      }
+    }
+  }
   if (paused) root.dataset.motion = "paused";
   else delete root.dataset.motion;
   try {
