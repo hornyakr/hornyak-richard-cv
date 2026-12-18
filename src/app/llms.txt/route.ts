@@ -1,6 +1,6 @@
 import { content, locales } from "@/content";
 import type { CV } from "@/content/types";
-import { contentUpdated, pageTitle, siteUrl } from "@/lib/site";
+import { contentUpdated, nameForms, pageTitle, siteUrl } from "@/lib/site";
 import { plainText } from "@/lib/typography";
 
 /**
@@ -59,6 +59,9 @@ function cvMarkdown(cv: CV): string {
     `# ${pageTitle(cv)}`,
     `> ${cv.metaDescription}`,
     `URL: ${absolute(cv.path)} · ${cv.location} · ${cv.email} · ${cv.github.href}`,
+    `${cv.locale === "hu" ? "Névalakok" : "Name forms"}: ${nameForms.join(" · ")}`,
+    `## ${cv.faq.title}`,
+    cv.faq.items.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\n"),
     `## ${sections.profile.title}`,
     [cv.profile.lead, ...cv.profile.body, cv.profile.aiNote].join("\n\n"),
     `## ${sections.competencies.eyebrow}`,

@@ -2,6 +2,7 @@ import { ConsentSettingsButton } from "@/components/consent-settings-button";
 import { content } from "@/content";
 import { privacy } from "@/content/privacy";
 import type { Locale } from "@/content/types";
+import { contentUpdated } from "@/lib/site";
 
 /** Közös lábléc: szerző, adatkezelési tájékoztató, mérési beállítások. */
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -27,7 +28,18 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </li>
           </ul>
         </nav>
-        <p>{cv.ui.builtWith}</p>
+        <p>
+          {cv.ui.builtWith}
+          <span aria-hidden="true"> · </span>
+          <time dateTime={contentUpdated}>
+            {cv.ui.updated.replace(
+              "{date}",
+              new Intl.DateTimeFormat(cv.htmlLang, { dateStyle: "long", timeZone: "UTC" }).format(
+                new Date(contentUpdated),
+              ),
+            )}
+          </time>
+        </p>
       </div>
     </footer>
   );

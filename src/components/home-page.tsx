@@ -242,6 +242,19 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
           </div>
         </Section>
+
+        <Section id={cv.faq.id} eyebrow={cv.faq.eyebrow} title={cv.faq.title}>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {cv.faq.items.map((item) => (
+              <li key={item.question} className="reveal card p-6">
+                <h3 className="font-display text-lg font-semibold tracking-tight text-ink-heading">
+                  {item.question}
+                </h3>
+                <p className="mt-2 leading-relaxed text-ink-muted">{item.answer}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
       </main>
 
       <SiteFooter locale={locale} />

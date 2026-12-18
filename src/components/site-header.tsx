@@ -19,9 +19,13 @@ function useActiveSection(cv: CV): SectionKey | null {
   const [active, setActive] = useState<SectionKey | null>(null);
 
   useEffect(() => {
-    const keyById = new Map(
-      (Object.keys(cv.sections) as SectionKey[]).map((key) => [cv.sections[key].id, key]),
-    );
+    const keyById = new Map<string, SectionKey>([
+      ...(Object.keys(cv.sections) as SectionKey[]).map(
+        (key) => [cv.sections[key].id, key] as const,
+      ),
+      // A gyakori kérdések nem külön menüpont: a kapcsolati fejezet előszobája.
+      [cv.faq.id, "contact"],
+    ]);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

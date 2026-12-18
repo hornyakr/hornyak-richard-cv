@@ -15,11 +15,25 @@ function resolveSiteUrl(): string {
 
 export const siteUrl = resolveSiteUrl();
 
-export const pageTitle = (cv: CV) => `${cv.name} – ${cv.role}`;
+export const pageTitle = (cv: CV) => `${cv.name} – ${cv.titleRole}`;
 export const pageDescription = (cv: CV) => plainText(cv.metaDescription);
 
 /** A tartalom utolsó érdemi frissítése (sitemap, strukturált adat). Tartalomváltozáskor léptetendő. */
-export const contentUpdated = "2026-12-16";
+export const contentUpdated = "2026-12-18";
+
+/** Az adatkezelési tájékoztató hatálybalépése (sitemap lastmod). */
+export const privacyUpdated = "2026-11-02";
+
+/**
+ * A névalakok, amelyeken a személyt keresik: magyar és angol sorrend, ékezettel és anélkül.
+ * A strukturált adat és a látható szöveg is ezeket használja, hogy egy személynek látszódjanak.
+ */
+export const nameForms = [
+  "Hornyák Richárd",
+  "Richárd Hornyák",
+  "Richard Hornyak",
+  "Hornyak Richard",
+] as const;
 
 /** hreflang-alternatívák: minden nyelv a saját útvonalán, x-default a magyar. */
 export const languageAlternates: Record<string, string> = {
@@ -38,7 +52,19 @@ export function buildMetadata(cv: CV): Metadata {
     authors: [{ name: cv.name, url: cv.github.href }],
     creator: cv.name,
     keywords: [...cv.keywords],
-    alternates: { canonical: cv.path, languages: languageAlternates },
+    alternates: {
+      canonical: cv.path,
+      languages: languageAlternates,
+      // Az önéletrajz Markdownban, ügynököknek és nyelvi modelleknek.
+      types: { "text/markdown": "/llms.txt" },
+    },
+    // Search Console és Bing Webmaster Tools tulajdonjog-ellenőrzés; a kódokat a Vercel adja át.
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION,
+      other: process.env.BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+        : undefined,
+    },
     openGraph: {
       type: "profile",
       locale: cv.ogLocale,

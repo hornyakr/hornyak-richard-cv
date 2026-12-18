@@ -1,11 +1,12 @@
 import { content, locales } from "@/content";
 import type { CV } from "@/content/types";
-import { contentUpdated, pageTitle, siteUrl } from "@/lib/site";
+import { contentUpdated, nameForms, pageTitle, siteUrl } from "@/lib/site";
 
 const absolute = (path: string) => new URL(path, siteUrl).toString();
 
 /** A személy azonosítója nyelvtől független, így a két nyelvi oldal ugyanarra a személyre mutat. */
 const personId = `${absolute("/")}#person`;
+const websiteId = `${absolute("/")}#website`;
 
 /**
  * Az oldal schema.org-gráfja: profiloldal, a személy és a referenciaprojektek listája.
@@ -13,9 +14,8 @@ const personId = `${absolute("/")}#person`;
  */
 export function profileJsonLd(cv: CV) {
   const pageUrl = absolute(cv.path);
-  const otherNames = locales
-    .map((locale) => content[locale].name)
-    .filter((name) => name !== cv.name);
+  const otherNames = nameForms.filter((name) => name !== cv.name);
+  const languages = locales.map((locale) => content[locale].htmlLang);
   const linkedProjects = cv.projectGroups
     .flatMap((group) => group.projects)
     .filter((project) => project.link);
@@ -32,7 +32,22 @@ export function profileJsonLd(cv: CV) {
         inLanguage: cv.htmlLang,
         dateModified: contentUpdated,
         mainEntity: { "@id": personId },
+        isPartOf: { "@id": websiteId },
       },
+      // A webhely neve a gyökéroldalhoz tartozik; az angol oldal csak hivatkozik rá.
+      ...(cv.path === "/"
+        ? [
+            {
+              "@type": "WebSite",
+              "@id": websiteId,
+              url: absolute("/"),
+              name: cv.name,
+              alternateName: otherNames,
+              inLanguage: languages,
+              publisher: { "@id": personId },
+            },
+          ]
+        : []),
       {
         "@type": "Person",
         "@id": personId,
@@ -44,6 +59,7 @@ export function profileJsonLd(cv: CV) {
         hasOccupation: cv.roleParts.map((name) => ({ "@type": "Occupation", name })),
         description: cv.profile.lead,
         url: pageUrl,
+        mainEntityOfPage: { "@id": `${pageUrl}#profilepage` },
         email: `mailto:${cv.email}`,
         sameAs: [cv.github.href],
         address: cv.localities.map((addressLocality) => ({
