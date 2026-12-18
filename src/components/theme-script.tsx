@@ -1,3 +1,5 @@
+import { motionPauseScript } from "@/lib/motion-pause-script";
+
 export const THEME_STORAGE_KEY = "theme";
 
 /**
@@ -12,6 +14,7 @@ const script = `(() => {
   } catch {
     document.documentElement.dataset.theme = "light";
   }
+  ${motionPauseScript}
 })();`;
 
 export function ThemeScript() {

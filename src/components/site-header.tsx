@@ -184,7 +184,8 @@ export function SiteHeader() {
   }));
   const active = useActiveSection(cv);
   useInitialHashScroll();
-  const isDesktop = useMediaQuery("(min-width: 1200px)");
+  // em-ben: a böngésző nagyobb alapbetűméreténél is időben vált a kompakt menüre.
+  const isDesktop = useMediaQuery("(min-width: 75em)");
   const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -240,12 +241,12 @@ export function SiteHeader() {
       aria-expanded={dropdownOpen}
       aria-controls={menuId}
       aria-label={fill(ui.chaptersMenu, { chapter: chapterLabel })}
-      className={`flex items-center gap-2 rounded-full py-0.5 pr-2 pl-1 sm:gap-2.5 sm:pr-3 ${className}`}
+      className={`flex items-center gap-2 rounded-full py-0.5 pr-2 pl-1 max-[359px]:gap-1.5 max-[359px]:pr-1 sm:gap-2.5 sm:pr-3 ${className}`}
     >
       <ProgressRing progress={scrollYProgress} />
       <RollingText
         value={chapterLabel}
-        className="min-w-[5rem] text-left text-sm font-medium text-ink-heading sm:min-w-[6.5rem]"
+        className="min-w-[5rem] text-left text-sm font-medium text-ink-heading max-[359px]:min-w-0 sm:min-w-[6.5rem]"
       />
       <m.svg
         viewBox="0 0 24 24"
@@ -281,11 +282,11 @@ export function SiteHeader() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 max-[359px]:gap-1.5 max-[359px]:px-3 sm:gap-3 sm:px-6">
         <a
           href="#top"
           aria-label={`${cv.name} – ${ui.backToTop}`}
-          className="avatar-link pointer-events-auto size-12 shrink-0 overflow-hidden rounded-2xl bg-accent shadow-[0_8px_24px_-8px_var(--glow)] transition-transform hover:-rotate-6 active:scale-95 sm:size-14"
+          className="avatar-link pointer-events-auto size-12 shrink-0 overflow-hidden rounded-2xl bg-accent shadow-[0_8px_24px_-8px_var(--glow)] transition-transform hover:-rotate-6 active:scale-95 max-[359px]:size-11 sm:size-14"
         >
           <Avatar />
         </a>
@@ -310,7 +311,7 @@ export function SiteHeader() {
                 {isDesktop === null
                   ? // Hidratálás előtt még nem tudjuk a képernyőméretet: mindkét változat a HTML-ben van,
                     // és CSS dönt, így asztalon nem a kapszula villan fel, majd ugrik át a teljes menüre.
-                    [inlineNav("hidden min-[1200px]:flex"), compactNav("min-[1200px]:hidden")]
+                    [inlineNav("hidden min-[75em]:flex"), compactNav("min-[75em]:hidden")]
                   : inline
                     ? inlineNav()
                     : compactNav()}
@@ -349,7 +350,7 @@ export function SiteHeader() {
           </AnimatePresence>
         </nav>
 
-        <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-2 max-[359px]:gap-1.5">
           <LanguageSwitcher activeSection={active} />
           <ThemeToggle />
           <a

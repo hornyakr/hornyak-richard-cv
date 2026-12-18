@@ -100,6 +100,8 @@ export const hu: CV = {
     copyEmail: "E-mail-cím másolása",
     copied: "Kimásolva",
     builtWith: "Next.js, TypeScript, Tailwind CSS és Motion",
+    pauseMotion: "Animációk szüneteltetése",
+    resumeMotion: "Animációk indítása",
     updated: "Frissítve: {date}",
   },
   name: "Hornyák Richárd",

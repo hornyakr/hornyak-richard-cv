@@ -3,6 +3,7 @@
 import { type RefObject, useEffect, useRef } from "react";
 
 import { type DayCycle, onControl, sunPosition } from "@/lib/day-cycle";
+import { stillMotion } from "@/lib/motion-pause";
 
 /** A felhők kis felbontásban számolódnak; lágyak, ezért a nagyítás nem látszik rajtuk. */
 const RENDER_SCALE = 0.5;
@@ -203,7 +204,8 @@ export function DaySky({ cycle }: { cycle: RefObject<DayCycle> }) {
       dusk: at("dusk"),
     };
 
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    // Rendszerszintű mozgáscsökkentés vagy az oldalon kért szüneteltetés.
+    const reducedMotion = stillMotion();
     const pointer = { x: 0, y: 0, active: false, until: Infinity };
     const glide = { x: 0, y: 0, presence: 0 };
     const gaze = { x: 0, y: 0 };

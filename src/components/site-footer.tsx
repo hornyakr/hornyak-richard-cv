@@ -1,4 +1,5 @@
 import { ConsentSettingsButton } from "@/components/consent-settings-button";
+import { MotionPauseButton } from "@/components/motion-pause-button";
 import { content } from "@/content";
 import { privacy } from "@/content/privacy";
 import type { Locale } from "@/content/types";
@@ -25,6 +26,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </li>
             <li>
               <ConsentSettingsButton label={notice.consent.settings} />
+            </li>
+            <li>
+              <MotionPauseButton pause={cv.ui.pauseMotion} resume={cv.ui.resumeMotion} />
             </li>
           </ul>
         </nav>

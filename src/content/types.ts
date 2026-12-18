@@ -135,6 +135,9 @@ export type UiCopy = {
   copyEmail: string;
   copied: string;
   builtWith: string;
+  /** Az animációk szüneteltetése és újraindítása (lábléc). */
+  pauseMotion: string;
+  resumeMotion: string;
   /** A lábléc frissítési sora, `{date}` helyőrzővel. */
   updated: string;
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isMotionPaused } from "@/lib/motion-pause";
 
 /**
  * Rajzolt portré a fejléc logójaként, egy fotó kimért arányaira rajzolva. Időnként pislog, néha kacsint vagy elmosolyodik;
@@ -27,7 +28,7 @@ export function Avatar() {
 
     let turn = 0;
     function next() {
-      if (!document.hidden && !svg?.dataset.mood) {
+      if (!document.hidden && !svg?.dataset.mood && !isMotionPaused()) {
         turn += 1;
         if (turn % 4 === 0) show(turn % 8 === 0 ? "smile" : "wink", 1300);
         else show("blink", 150);

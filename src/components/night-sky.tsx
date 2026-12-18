@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { useContent } from "@/components/content-provider";
 import { constellations, project, type ProjectedStar, type StarTone } from "@/lib/constellations";
 import { onControl } from "@/lib/day-cycle";
+import { stillMotion } from "@/lib/motion-pause";
 
 /** Ennyivel nyúlnak túl a rétegek a nézeten, hogy az egérkövetés alatt se látsszon a szélük (px). */
 const BLEED = 48;
@@ -211,7 +212,8 @@ export function NightSky() {
     if (!far || !mid || !near || !light || !ctx) return;
     const sky = { far, mid, near, light, ctx };
 
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    // Rendszerszintű mozgáscsökkentés vagy az oldalon kért szüneteltetés.
+    const reducedMotion = stillMotion();
     const labelFont = `500 11px ${getComputedStyle(document.documentElement).getPropertyValue("--font-code") || "monospace"}, monospace`;
     // Az egér helye a nézetben, és a rugóval követő „tekintet” (−1 … 1).
     const pointer = { x: 0, y: 0, active: false, until: Infinity };

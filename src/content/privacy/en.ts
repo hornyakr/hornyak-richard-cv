@@ -39,11 +39,12 @@ export const privacyEn: PrivacyCopy = {
       id: "device",
       title: "3. Settings stored on your device",
       paragraphs: [
-        "The site uses no cookies. At most three entries may be created in your browser's storage, and none of them is sent to me or to any third party:",
+        "The site uses no cookies. At most four entries may be created in your browser's storage, and none of them is sent to me or to any third party:",
       ],
       items: [
         "theme (local storage, localStorage): your chosen light or dark theme; created only when you switch with the theme toggle.",
         "analytics-consent (local storage, localStorage): your decision on visitor statistics (accepted or declined), so you are not asked again on every visit.",
+        "motion (local storage, localStorage): paused animations; created only when you pause them with the button in the footer, and deleted when you play them again.",
         "language-swap: when you switch language, which section of the page you were reading, so you can continue in the same place in the other language. It is created in session storage (sessionStorage), deleted when the new page loads, or at the latest when you close the browser tab; after four seconds it is no longer used.",
       ],
     },

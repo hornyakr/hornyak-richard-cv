@@ -39,11 +39,12 @@ export const privacyHu: PrivacyCopy = {
       id: "eszkoz",
       title: "3. Az Ön eszközén tárolt beállítások",
       paragraphs: [
-        "Az oldal sütit nem használ. A böngésző tárhelyén legfeljebb három bejegyzés jöhet létre, és egyik sem kerül hozzám vagy harmadik félhez:",
+        "Az oldal sütit nem használ. A böngésző tárhelyén legfeljebb négy bejegyzés jöhet létre, és egyik sem kerül hozzám vagy harmadik félhez:",
       ],
       items: [
         "theme (helyi tárhely, localStorage): a választott világos vagy sötét téma; csak akkor jön létre, ha Ön átvált a témaváltó gombbal.",
         "analytics-consent (helyi tárhely, localStorage): a látogatottságmérésről hozott döntése (elfogadta vagy elutasította), hogy ne kérdezzem újra minden látogatáskor.",
+        "motion (helyi tárhely, localStorage): az animációk szüneteltetése; csak akkor jön létre, ha Ön a lábléc gombjával leállítja őket, és újraindításkor törlődik.",
         "language-swap: nyelvváltáskor az, hogy melyik fejezetnél tartott az oldalon, hogy az új nyelven ugyanott folytathassa. A munkameneti tárhelyen (sessionStorage) jön létre, az új oldal betöltésekor törlődik, különben legkésőbb a böngészőlap bezárásakor; négy másodperc után már nem használom fel.",
       ],
     },
