@@ -4,7 +4,7 @@
  * AI-bejáró (GPTBot) látja, és a keresők által ténylegesen használt jeleket vizsgálja.
  *
  *   node scripts/seo-audit.mjs                       # http://localhost:3000
- *   node scripts/seo-audit.mjs https://hornyak-richard-cv.vercel.app
+ *   node scripts/seo-audit.mjs https://hornyakrichard.dev
  *
  * Hiba esetén 1-es kóddal lép ki, ha csak figyelmeztetés van, 0-val.
  */

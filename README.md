@@ -80,7 +80,7 @@ Az `npm ci` a `prepare` szkripttel bekapcsolja a `.githooks/` alatti git hookoka
 
 1. Pushold a repót GitHubra.
 2. A [Vercel](https://vercel.com/new) felületén válaszd az **Add New → Project** lehetőséget, és importáld a repót. A keretrendszert (Next.js) a Vercel automatikusan felismeri; további beállítás nem kell.
-3. Opcionálisan állítsd be a `NEXT_PUBLIC_SITE_URL` környezeti változót a végleges domainre (pl. `https://hornyakrichard.hu`). Ha nincs megadva, a canonical URL, a sitemap és az Open Graph a Vercel production-domainjét (`VERCEL_PROJECT_PRODUCTION_URL`) használja.
+3. Az oldal domainje `https://hornyakrichard.dev` (`productionSiteUrl` a `src/lib/site.ts`-ben és a `next.config.ts`-ben): Vercelen minden build erre hivatkozik a canonical URL-ben, a sitemapben és az Open Graph-ban. A korábbi `hornyak-richard-cv.vercel.app` cím útvonalastul, véglegesen (308) átirányít ide. Más domainhez a `NEXT_PUBLIC_SITE_URL` környezeti változó felülírja.
 4. **Deploy.** Minden további push a `main` ágra automatikusan új élesítést indít.
 
 Parancssorból:
