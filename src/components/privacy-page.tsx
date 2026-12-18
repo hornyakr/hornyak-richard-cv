@@ -1,4 +1,5 @@
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { LanguageSwapArrival } from "@/components/language-swap";
 import { SiteFooter } from "@/components/site-footer";
 import { SkyBackground } from "@/components/sky-background";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -74,6 +75,8 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
       </main>
 
       <SiteFooter locale={locale} />
+      {/* Az oldal tartalmával együtt hidratálódik: utána indulhat a nyelvváltós dekódolás. */}
+      <LanguageSwapArrival />
     </>
   );
 }

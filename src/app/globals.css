@@ -461,3 +461,28 @@ html[data-cycling] body *:not(.glow-spot) {
     opacity: 0.2;
   }
 }
+
+/*
+ * Nyelvváltás: érkezéskor a szöveg átlátszó, amíg a dekódolás el nem indul (a keret, a kártyák
+ * és a háttér közben látszik); a betöltési belépő animációk sem futnak le újra.
+ */
+html[data-lang-swap="in"] body * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+html[data-lang-arrived] .enter {
+  animation: none;
+}
+
+/* Oldalváltáskor (pl. nyelvváltás) a böngésző áttűnést mutat ugrás helyett. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 220ms;
+  }
+}
