@@ -98,6 +98,7 @@ export const en: CV = {
     copyEmail: "Copy email address",
     copied: "Copied",
     builtWith: "Built with Next.js, TypeScript, Tailwind CSS and Motion",
+    footerNav: "Notices and settings",
     pauseMotion: "Pause animations",
     resumeMotion: "Play animations",
     updated: "Updated: {date}",

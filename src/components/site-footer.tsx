@@ -15,7 +15,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     <footer className="border-t border-line">
       <div className="section-shell flex flex-col gap-3 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
         <p>© {cv.name}</p>
-        <nav aria-label={notice.eyebrow}>
+        <nav aria-label={cv.ui.footerNav}>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li>
               <a

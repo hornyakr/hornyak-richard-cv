@@ -87,7 +87,7 @@ function Sky({ theme }: { theme: Theme }) {
     if (state.dusk !== target) {
       // Csökkentett mozgásnál vagy szüneteltetett animációknál a téma azonnal vált.
       if (stillMotion().matches) {
-        frame = requestAnimationFrame(finish);
+        finish();
       } else {
         // Félbeszakított átmenetnél a nap ugyanazon az íven fordul vissza.
         if (!state.running) state.path = target ? "set" : "rise";

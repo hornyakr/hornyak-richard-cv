@@ -136,6 +136,8 @@ export type UiCopy = {
   copied: string;
   builtWith: string;
   /** Az animációk szüneteltetése és újraindítása (lábléc). */
+  /** A lábléc jogi hivatkozásainak navigációs neve. */
+  footerNav: string;
   pauseMotion: string;
   resumeMotion: string;
   /** A lábléc frissítési sora, `{date}` helyőrzővel. */

@@ -5,6 +5,7 @@ import { DownloadIcon, GitHubIcon, MailIcon, MapPinIcon, SparkIcon } from "@/com
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { Section } from "@/components/section";
 import { LanguageSwapArrival } from "@/components/language-swap";
+import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkyBackground } from "@/components/sky-background";
@@ -260,6 +261,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <SiteFooter locale={locale} />
       {/* Az oldal tartalmával együtt hidratálódik: utána indulhat a nyelvváltós dekódolás. */}
+      <RevealObserver />
       <LanguageSwapArrival />
     </>
   );
