@@ -5,11 +5,13 @@ import type { LegalDoc } from "@/content/privacy/types";
 import type { CV, Locale } from "@/content/types";
 import { plainText } from "@/lib/typography";
 
+/** Az oldal saját domainje. A korábbi vercel.app cím ide irányít át (next.config.ts). */
+export const productionSiteUrl = "https://hornyakrichard.dev";
+
 function resolveSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
+  // Minden Vercel-build (az előnézet is) az éles domainre mutat: canonical, sitemap, OG.
+  if (process.env.VERCEL) return productionSiteUrl;
   return "http://localhost:3000";
 }
 

@@ -1,18 +1,26 @@
 # IndexNow: éles telepítés után szól a Bingnek (és a többi résztvevő keresőnek), hogy a
 # sitemapban lévő oldalak frissültek. A Google nem vesz részt benne; ott a sitemap a jelzés.
 # A kulcs nyilvános: a kulcsfájl a public/ mappában van, a protokoll így ellenőrzi a tulajdont.
+#
+# A Vercel ebben a repóban nem hoz létre GitHub-telepítést, csak commit-állapotot jelez
+# ("Vercel" kontextus): a main ágon a sikeres állapot jelenti az éles telepítést.
+# Kézzel is indítható (workflow_dispatch).
 name: IndexNow
 on:
-  deployment_status:
+  status:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   ping:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' && github.event.state == 'success' &&
+      contains(github.event.branches.*.name, 'main'))
     runs-on: ubuntu-latest
     env:
       KEY: 341421c977a4567fcc70edf2543a376a
-      SITE: ${{ vars.SITE_URL || 'https://hornyak-richard-cv.vercel.app' }}
+      SITE: ${{ vars.SITE_URL || 'https://hornyakrichard.dev' }}
     steps:
       - name: Ping IndexNow with the sitemap URLs
         run: |
