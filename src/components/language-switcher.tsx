@@ -1,7 +1,10 @@
 "use client";
 
+import type { MouseEvent } from "react";
+
 import { useContent } from "@/components/content-provider";
 import type { Locale, SectionKey } from "@/content/types";
+import { leaveForLanguage } from "@/lib/language-swap";
 
 /**
  * Nyelvváltó: a másik nyelv ugyanarra a fejezetre visz (a horgonyok nyelvenként eltérnek).
@@ -16,9 +19,17 @@ export function LanguageSwitcher({
   paths?: Record<Locale, string>;
 }) {
   const { cv, languages } = useContent();
+  const pathFor = (option: (typeof languages)[number]) => paths?.[option.locale] ?? option.path;
   const hrefFor = (option: (typeof languages)[number]) => {
     if (paths) return paths[option.locale];
     return activeSection ? `${option.path}#${option.sectionIds[activeSection]}` : option.path;
+  };
+  const switchTo = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
+    // Új lapon vagy ablakban nyitáskor a böngészőre bízzuk.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+      return;
+    event.preventDefault();
+    void leaveForLanguage(path);
   };
   const others = languages.filter((option) => option.locale !== cv.locale);
 
@@ -38,6 +49,7 @@ export function LanguageSwitcher({
               )}
               <a
                 href={hrefFor(option)}
+                onClick={current ? undefined : (event) => switchTo(event, pathFor(option))}
                 hrefLang={option.htmlLang}
                 lang={option.htmlLang}
                 aria-current={current ? "page" : undefined}
@@ -58,6 +70,7 @@ export function LanguageSwitcher({
         <a
           key={option.locale}
           href={hrefFor(option)}
+          onClick={(event) => switchTo(event, pathFor(option))}
           hrefLang={option.htmlLang}
           lang={option.htmlLang}
           title={option.name}

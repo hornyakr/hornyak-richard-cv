@@ -461,3 +461,19 @@ html[data-cycling] body *:not(.glow-spot) {
     opacity: 0.2;
   }
 }
+
+/*
+ * Nyelvváltás: érkezéskor a tartalom rejtve marad, amíg a görgetési helyzet vissza nem áll
+ * (a háttér-égbolt közben is látszik), és a betöltési belépő animációk sem futnak le újra.
+ */
+html[data-lang-swap="in"] body {
+  visibility: hidden;
+}
+
+html[data-lang-swap="in"] .sky-root {
+  visibility: visible;
+}
+
+html[data-lang-arrived] .enter {
+  animation: none;
+}
