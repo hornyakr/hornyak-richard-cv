@@ -126,6 +126,8 @@ export type UiCopy = {
   tagsLabel: string;
   /** `{count}` helyőrzővel. */
   projectCount: string;
+  /** Darabszámok betűvel, a 0–10 tartományban (pl. „két projekt”). */
+  numberWords: string[];
   scrollHint: string;
   languagesTitle: string;
   otherTitle: string;
