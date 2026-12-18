@@ -4,6 +4,7 @@ import { Hero } from "@/components/hero";
 import { DownloadIcon, GitHubIcon, MailIcon, MapPinIcon, SparkIcon } from "@/components/icons";
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { Section } from "@/components/section";
+import { LanguageSwapArrival } from "@/components/language-swap";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkyBackground } from "@/components/sky-background";
@@ -245,6 +246,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       </main>
 
       <SiteFooter locale={locale} />
+      {/* Az oldal tartalmával együtt hidratálódik: utána indulhat a nyelvváltós dekódolás. */}
+      <LanguageSwapArrival />
     </>
   );
 }

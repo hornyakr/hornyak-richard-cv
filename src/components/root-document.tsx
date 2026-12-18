@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { AnalyticsConsent } from "@/components/analytics-consent";
 import { ContentProvider } from "@/components/content-provider";
-import { LanguageSwapArrival, LanguageSwapScript } from "@/components/language-swap";
+import { LanguageSwapScript, LanguageSwapScrollScript } from "@/components/language-swap";
 import { MotionProvider } from "@/components/motion-provider";
 import { ThemeScript } from "@/components/theme-script";
 import { content, languageOptions } from "@/content";
@@ -52,8 +52,8 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
       <body className="min-h-dvh">
         <ContentProvider value={{ cv, languages: languageOptions }}>
           <MotionProvider>{children}</MotionProvider>
-          <LanguageSwapArrival />
         </ContentProvider>
+        <LanguageSwapScrollScript />
         {/* Vercel Web Analytics: süti nélküli látogatásmérés, csak a látogató hozzájárulása után. */}
         <AnalyticsConsent copy={privacy[locale].consent} privacyHref={privacy[locale].path} />
       </body>

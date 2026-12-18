@@ -17,8 +17,16 @@ const IN_MS = 720;
 const FRAME_MS = 45;
 const MAX_NODES = 700;
 
-const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const LOWER = "abcdefghijklmnopqrstuvwxyz";
+/*
+ * Szélesség szerint csoportosított jelkészletek: a keskeny betű helyére keskeny, a széles
+ * helyére széles kerül, így a sorok tördelése nem változik, és a szöveg nem mozog.
+ */
+const NARROW_LOWER = "fijlrt";
+const WIDE_LOWER = "mw";
+const MID_LOWER = "abcdeghknopqsuvxyz";
+const NARROW_UPPER = "IJ";
+const WIDE_UPPER = "MW";
+const MID_UPPER = "ABCDEFGHKLNOPQRSTUVXYZ";
 const DIGITS = "0123456789";
 
 type Swap = { index: number; offset: number; at: number };
@@ -28,8 +36,15 @@ const pick = (set: string) => set[Math.floor(Math.random() * set.length)]!;
 /** Betű helyett hasonló típusú véletlen jel, hogy a sorok szélessége alig változzon. */
 function noise(char: string): string {
   if (/\d/.test(char)) return pick(DIGITS);
-  if (char !== char.toLowerCase()) return pick(UPPER);
-  if (char !== char.toUpperCase()) return pick(LOWER);
+  const base = char.normalize("NFD")[0]!;
+  if (char !== char.toLowerCase()) {
+    if (NARROW_UPPER.includes(base)) return pick(NARROW_UPPER);
+    return pick(WIDE_UPPER.includes(base) ? WIDE_UPPER : MID_UPPER);
+  }
+  if (char !== char.toUpperCase()) {
+    if (NARROW_LOWER.includes(base)) return pick(NARROW_LOWER);
+    return pick(WIDE_LOWER.includes(base) ? WIDE_LOWER : MID_LOWER);
+  }
   return char;
 }
 
@@ -122,6 +137,24 @@ function currentPosition(): Pick<Swap, "index" | "offset"> {
   return { index, offset: y - top };
 }
 
+/** Ugyanannak a fejezetnek ugyanarra a pontjára görget (ha már ott vagyunk, nem mozdul). */
+function restorePosition(swap: Pick<Swap, "index" | "offset">) {
+  if (swap.index < 0) return;
+  const section = document.querySelectorAll<HTMLElement>("main section[id]")[swap.index];
+  if (!section) return;
+  const top = section.getBoundingClientRect().top + window.scrollY + swap.offset;
+  if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+}
+
+/** Ráközelítéskor (egér, fókusz, érintés) előre letölti a másik nyelvű oldalt, így váltáskor nincs várakozás. */
+export function prefetchLanguage(path: string) {
+  if (document.head.querySelector(`link[rel="prefetch"][href="${path}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.href = path;
+  document.head.append(link);
+}
+
 /** Kattintásra: szétbontja a látható szöveget, majd betölti a másik nyelvű oldalt. */
 export async function leaveForLanguage(path: string) {
   const swap: Swap = { ...currentPosition(), at: Date.now() };
@@ -155,18 +188,9 @@ export async function arriveFromLanguageSwap() {
     if (document.readyState === "complete") resolve();
     else window.addEventListener("load", () => resolve(), { once: true });
   });
-  await new Promise<void>((resolve) => {
-    if ("requestIdleCallback" in window) requestIdleCallback(() => resolve(), { timeout: 400 });
-    else setTimeout(resolve, 120);
-  });
+  await new Promise<void>((resolve) => setTimeout(resolve, 0));
 
-  if (swap && swap.index >= 0) {
-    const section = document.querySelectorAll<HTMLElement>("main section[id]")[swap.index];
-    if (section) {
-      const top = section.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + swap.offset, behavior: "instant" });
-    }
-  }
+  if (swap) restorePosition(swap);
 
   const tracks = reducedMotion() ? [] : track(visibleTextNodes());
   paint(tracks, 0, (t, threshold) => t >= threshold);
@@ -175,8 +199,8 @@ export async function arriveFromLanguageSwap() {
 }
 
 /**
- * Még az első festés előtt fut (a <head>-ben): ha nyelvváltásból érkezünk,
- * elrejti a tartalmat, amíg a helyzet vissza nem áll és a dekódolás el nem indul.
+ * Még az első festés előtt fut (a <head>-ben): ha nyelvváltásból érkezünk, a szöveg
+ * átlátszó marad (a keret, a kártyák és a háttér látszik), amíg a dekódolás el nem indul.
  */
 export const swapArrivalScript = `(() => {
   try {
@@ -189,5 +213,19 @@ export const swapArrivalScript = `(() => {
     root.dataset.langArrived = "";
     history.scrollRestoration = "manual";
     setTimeout(() => { delete root.dataset.langSwap; }, 2500);
+  } catch {}
+})();`;
+
+/**
+ * A <body> végén, a tartalom után, de még az első festés előtt fut: rögtön a helyes
+ * pontra görget, így az oldal nem a tetején jelenik meg, hogy aztán leugorjon.
+ */
+export const swapScrollScript = `(() => {
+  try {
+    if (document.documentElement.dataset.langSwap !== "in") return;
+    const swap = JSON.parse(sessionStorage.getItem("${SWAP_STORAGE_KEY}") || "null");
+    if (!swap || swap.index < 0) return;
+    const section = document.querySelectorAll("main section[id]")[swap.index];
+    if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + swap.offset, behavior: "instant" });
   } catch {}
 })();`;

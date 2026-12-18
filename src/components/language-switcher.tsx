@@ -4,7 +4,7 @@ import type { MouseEvent } from "react";
 
 import { useContent } from "@/components/content-provider";
 import type { Locale, SectionKey } from "@/content/types";
-import { leaveForLanguage } from "@/lib/language-swap";
+import { leaveForLanguage, prefetchLanguage } from "@/lib/language-swap";
 
 /**
  * Nyelvváltó: a másik nyelv ugyanarra a fejezetre visz (a horgonyok nyelvenként eltérnek).
@@ -50,6 +50,8 @@ export function LanguageSwitcher({
               <a
                 href={hrefFor(option)}
                 onClick={current ? undefined : (event) => switchTo(event, pathFor(option))}
+                onPointerEnter={current ? undefined : () => prefetchLanguage(pathFor(option))}
+                onFocus={current ? undefined : () => prefetchLanguage(pathFor(option))}
                 hrefLang={option.htmlLang}
                 lang={option.htmlLang}
                 aria-current={current ? "page" : undefined}
@@ -71,6 +73,8 @@ export function LanguageSwitcher({
           key={option.locale}
           href={hrefFor(option)}
           onClick={(event) => switchTo(event, pathFor(option))}
+          onPointerEnter={() => prefetchLanguage(pathFor(option))}
+          onFocus={() => prefetchLanguage(pathFor(option))}
           hrefLang={option.htmlLang}
           lang={option.htmlLang}
           title={option.name}
