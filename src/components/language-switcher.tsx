@@ -1,16 +1,25 @@
 "use client";
 
 import { useContent } from "@/components/content-provider";
-import type { SectionKey } from "@/content/types";
+import type { Locale, SectionKey } from "@/content/types";
 
 /**
  * Nyelvváltó: a másik nyelv ugyanarra a fejezetre visz (a horgonyok nyelvenként eltérnek).
  * Mobilon egyetlen gomb a másik nyelvre, nagyobb kijelzőn kétállású kapcsoló.
+ * A `paths` más oldal (pl. adatkezelési tájékoztató) nyelvi párjaira irányít.
  */
-export function LanguageSwitcher({ activeSection }: { activeSection: SectionKey | null }) {
+export function LanguageSwitcher({
+  activeSection = null,
+  paths,
+}: {
+  activeSection?: SectionKey | null;
+  paths?: Record<Locale, string>;
+}) {
   const { cv, languages } = useContent();
-  const hrefFor = (option: (typeof languages)[number]) =>
-    activeSection ? `${option.path}#${option.sectionIds[activeSection]}` : option.path;
+  const hrefFor = (option: (typeof languages)[number]) => {
+    if (paths) return paths[option.locale];
+    return activeSection ? `${option.path}#${option.sectionIds[activeSection]}` : option.path;
+  };
   const others = languages.filter((option) => option.locale !== cv.locale);
 
   return (

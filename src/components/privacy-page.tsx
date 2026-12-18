@@ -1,4 +1,6 @@
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { SiteFooter } from "@/components/site-footer";
+import { SkyBackground } from "@/components/sky-background";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { content, locales } from "@/content";
 import { privacy } from "@/content/privacy";
@@ -8,10 +10,10 @@ import type { Locale } from "@/content/types";
 export function PrivacyPage({ locale }: { locale: Locale }) {
   const cv = content[locale];
   const notice = privacy[locale];
-  const others = locales.filter((other) => other !== locale);
 
   return (
     <>
+      <SkyBackground />
       <a
         href="#main"
         className="sr-only z-[60] rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -28,19 +30,11 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
           {notice.backToCv}
         </a>
         <div className="flex items-center gap-2">
-          {others.map((other) => (
-            <a
-              key={other}
-              href={privacy[other].path}
-              hrefLang={content[other].htmlLang}
-              lang={content[other].htmlLang}
-              title={content[other].languageName}
-              className="grid size-10 place-items-center rounded-full border border-line bg-surface/70 font-mono text-xs font-semibold text-ink transition-colors hover:border-line-strong hover:text-accent"
-            >
-              <span aria-hidden="true">{content[other].languageCode}</span>
-              <span className="sr-only">{content[other].languageName}</span>
-            </a>
-          ))}
+          <LanguageSwitcher
+            paths={
+              Object.fromEntries(locales.map((l) => [l, privacy[l].path])) as Record<Locale, string>
+            }
+          />
           <ThemeToggle />
         </div>
       </header>

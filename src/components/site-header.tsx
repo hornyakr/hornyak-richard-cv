@@ -3,6 +3,7 @@
 import { animate, AnimatePresence, m, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 
+import { Avatar } from "@/components/avatar";
 import { fill, useContent } from "@/components/content-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { RollingText } from "@/components/rolling-text";
@@ -194,7 +195,6 @@ export function SiteHeader() {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 80));
 
   const activeIndex = sections.findIndex((section) => section.key === active);
-  const chapterNumber = activeIndex >= 0 ? String(activeIndex + 1).padStart(2, "0") : "00";
   const chapterLabel = activeIndex >= 0 ? sections[activeIndex]!.label : ui.introChapter;
   const inline = isDesktop && (!scrolled || hovered);
   const dropdownOpen = menuOpen && !inline;
@@ -209,17 +209,14 @@ export function SiteHeader() {
       transition={{ duration: 0.25 }}
       className={`flex items-center gap-0.5 ${className}`}
     >
-      {sections.map(({ key, id, label }, index) => (
+      {sections.map(({ key, id, label }) => (
         <li key={key}>
           <a
             href={`#${id}`}
             aria-current={active === key ? "location" : undefined}
-            className="relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink-heading aria-[current=location]:text-ink-heading"
+            className="relative flex items-center rounded-full px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink-heading aria-[current=location]:text-ink-heading"
           >
             {active === key && <NavPill memoryRef={pillMemory} />}
-            <span aria-hidden="true" className="font-mono text-[10px] text-accent">
-              {String(index + 1).padStart(2, "0")}
-            </span>
             {label}
           </a>
         </li>
@@ -242,7 +239,6 @@ export function SiteHeader() {
       className={`flex items-center gap-2 rounded-full py-0.5 pr-2 pl-1 sm:gap-2.5 sm:pr-3 ${className}`}
     >
       <ProgressRing progress={scrollYProgress} />
-      <RollingText value={chapterNumber} className="font-mono text-xs text-accent" />
       <RollingText
         value={chapterLabel}
         className="min-w-[5rem] text-left text-sm font-medium text-ink-heading sm:min-w-[6.5rem]"
@@ -285,9 +281,9 @@ export function SiteHeader() {
         <a
           href="#top"
           aria-label={`${cv.name} – ${ui.backToTop}`}
-          className="pointer-events-auto grid size-10 shrink-0 place-items-center rounded-xl bg-accent font-mono text-sm font-bold text-accent-ink shadow-[0_8px_24px_-8px_var(--glow)] transition-transform hover:-rotate-6 active:scale-95"
+          className="avatar-link pointer-events-auto size-12 shrink-0 overflow-hidden rounded-2xl bg-accent shadow-[0_8px_24px_-8px_var(--glow)] transition-transform hover:-rotate-6 active:scale-95 sm:size-14"
         >
-          HR
+          <Avatar />
         </a>
 
         <nav
@@ -328,7 +324,7 @@ export function SiteHeader() {
                 transition={spring}
                 className="absolute top-[calc(100%+0.5rem)] left-1/2 w-64 origin-top rounded-2xl border border-line bg-surface p-2 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.45)]"
               >
-                {sections.map(({ key, id, label }, index) => (
+                {sections.map(({ key, id, label }) => (
                   <li key={key}>
                     <a
                       href={`#${id}`}
@@ -340,9 +336,6 @@ export function SiteHeader() {
                       aria-current={active === key ? "location" : undefined}
                       className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink-heading aria-[current=location]:bg-accent-soft aria-[current=location]:text-ink-heading"
                     >
-                      <span aria-hidden="true" className="font-mono text-xs text-accent">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
                       {label}
                     </a>
                   </li>

@@ -8,7 +8,8 @@ Egyoldalas, statikusan generált önéletrajz-oldal: **Technical Business Analys
 - TypeScript (strict, `noUncheckedIndexedAccess`)
 - Tailwind CSS 4 (CSS-változókra épülő tokenek, világos és sötét téma)
 - [Motion](https://motion.dev) (`LazyMotion` + `m.*`): „dynamic island” fejezetnavigáció, görgetésvezérelt fejezetváltások, rögzített vízszintes projektsáv, idővonal-kitöltés, mágneses gombok, felpörgő számok
-- Canvas 2D: egérkövető, kattintásra hullámzó pontháló a háttérben (függőség nélkül)
+- WebGL és Canvas 2D: égbolt a háttérben, nappal felhők, éjjel valódi csillagképek; témaváltáskor
+  naplemente vagy napkelte (függőség nélkül)
 - Natív CSS scroll-driven animációk (`animation-timeline: view()`) a szekciók megjelenéséhez
 - [Vercel Web Analytics](https://vercel.com/docs/analytics) (`@vercel/analytics`): süti nélküli látogatásmérés
 - ESLint (`eslint-config-next` + `eslint-config-prettier`), Prettier (`prettier-plugin-tailwindcss`)

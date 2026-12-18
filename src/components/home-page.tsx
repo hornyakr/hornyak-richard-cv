@@ -2,11 +2,11 @@ import { CopyEmailButton } from "@/components/copy-email-button";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { Hero } from "@/components/hero";
 import { DownloadIcon, GitHubIcon, MailIcon, MapPinIcon, SparkIcon } from "@/components/icons";
-import { InteractiveBackground } from "@/components/interactive-background";
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { Section } from "@/components/section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SkyBackground } from "@/components/sky-background";
 import { content } from "@/content";
 import type { Locale } from "@/content/types";
 import { profileJsonLd } from "@/lib/structured-data";
@@ -33,7 +33,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         }}
       />
 
-      <InteractiveBackground />
+      <SkyBackground />
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="outline-none">
@@ -41,7 +41,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <Section
           id={sections.profile.id}
-          index="01"
           eyebrow={sections.profile.eyebrow}
           title={sections.profile.title}
         >
@@ -79,24 +78,17 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <Section
           id={sections.competencies.id}
-          index="02"
           eyebrow={sections.competencies.eyebrow}
           title={sections.competencies.title}
           className="border-y border-line bg-bg-elevated/55"
         >
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {cv.competencies.map((competency, index) => (
+            {cv.competencies.map((competency) => (
               <li
                 key={competency.title}
                 className="reveal card group relative overflow-hidden p-6 transition-colors hover:border-accent/50"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-sm text-line-strong transition-colors group-hover:text-accent"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-xl font-semibold tracking-tight">
                   {competency.title}
                 </h3>
                 <p className="mt-2 leading-relaxed text-ink-muted">{competency.description}</p>
@@ -107,7 +99,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <Section
           id={sections.experience.id}
-          index="03"
           eyebrow={sections.experience.eyebrow}
           title={sections.experience.title}
         >
@@ -116,7 +107,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <Section
           id={sections.projects.id}
-          index="04"
           eyebrow={sections.projects.eyebrow}
           title={sections.projects.title}
           intro={sections.projects.intro}
@@ -128,7 +118,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <Section
           id={sections.tools.id}
-          index="05"
           eyebrow={sections.tools.eyebrow}
           title={sections.tools.title}
         >
@@ -160,7 +149,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <Section
           id={sections.education.id}
-          index="06"
           eyebrow={sections.education.eyebrow}
           title={sections.education.title}
           className="border-y border-line bg-bg-elevated/55"
@@ -205,7 +193,6 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <Section
           id={sections.contact.id}
-          index="07"
           eyebrow={sections.contact.eyebrow}
           title={sections.contact.title}
         >

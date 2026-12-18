@@ -132,12 +132,6 @@
     );
   }
 
-  /* Körvonalas óriás fejezetszám a szekciók hátterében. */
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--line-strong);
-  }
-
   /* Egérkövető fény a kártyákon (SpotlightCard állítja a változókat). */
   .spotlight {
     position: relative;
@@ -164,6 +158,197 @@
   }
 }
 
+/* Csillagos háttéren a szabadon álló szöveg körül elhalványulnak a csillagok. */
+[data-sky] main :is(h2, h3, p, li, dt, dd, blockquote) {
+  text-shadow:
+    0 0 2px var(--bg),
+    0 0 3px var(--bg),
+    0 0 4px var(--bg),
+    0 0 5px var(--bg),
+    0 0 6px var(--bg),
+    0 0 7px var(--bg),
+    0 0 12px var(--bg);
+}
+
+[data-sky] main :is(.card, a, button, dl) :is(h1, h2, h3, p, li, dt, dd),
+[data-sky] main :is(a, button) {
+  text-shadow: none;
+}
+
+/* Nappali égen a bevezető zöldes fényfoltja helyett a nap világít. */
+#top > .glow-spot {
+  transition: opacity 700ms ease;
+}
+
+html[data-sky="day"] #top > .glow-spot {
+  opacity: 0;
+}
+
+/* Az égkék háttéren a sötétebb zöld adja meg a szükséges kontrasztot. */
+html[data-sky="day"] main .text-accent {
+  color: var(--accent-strong);
+}
+
+/*
+ * Témaváltás: az oldal színei a naplemente vagy napkelte közepén, folyamatosan úsznak át.
+ * A @property teszi a változókat színként animálhatóvá; régebbi böngészőben azonnal váltanak.
+ */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --bg-elevated {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --surface-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ink-heading {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --ink-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --line-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --accent-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --accent-soft {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --accent-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sky] {
+    transition:
+      --bg 400ms ease-in-out 800ms,
+      --bg-elevated 400ms ease-in-out 800ms,
+      --surface 400ms ease-in-out 800ms,
+      --surface-muted 400ms ease-in-out 800ms,
+      --ink 400ms ease-in-out 800ms,
+      --ink-heading 400ms ease-in-out 800ms,
+      --ink-muted 400ms ease-in-out 800ms,
+      --line 400ms ease-in-out 800ms,
+      --line-strong 400ms ease-in-out 800ms,
+      --accent 400ms ease-in-out 800ms,
+      --accent-strong 400ms ease-in-out 800ms,
+      --accent-soft 400ms ease-in-out 800ms,
+      --accent-ink 400ms ease-in-out 800ms,
+      --glow 400ms ease-in-out 800ms;
+  }
+}
+
+/* Az átmenet alatt az elemek saját színátmenete kikapcsol, különben lemaradnak a változók mögött. */
+html[data-cycling] body *:not(.glow-spot) {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* A fejléc rajzolt portréja: pislogás, kacsintás és mosoly (Avatar komponens). */
+.avatar
+  :is(
+    .avatar-eye,
+    .avatar-brow,
+    .avatar-mouth,
+    .avatar-lip,
+    .avatar-smirk,
+    .avatar-grin,
+    .avatar-wink
+  ) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 110ms ease-out,
+    opacity 160ms ease-out;
+}
+
+.avatar :is(.avatar-wink, .avatar-smirk, .avatar-grin) {
+  opacity: 0;
+}
+
+.avatar[data-mood="blink"] .avatar-eye {
+  transform: scaleY(0.1);
+}
+
+:is(.avatar[data-mood="wink"], .avatar-link:hover .avatar, .avatar-link:focus-visible .avatar)
+  :is(.avatar-eye-right, .avatar-mouth, .avatar-lip) {
+  opacity: 0;
+}
+
+:is(.avatar[data-mood="wink"], .avatar-link:hover .avatar, .avatar-link:focus-visible .avatar)
+  :is(.avatar-wink, .avatar-smirk) {
+  opacity: 1;
+}
+
+:is(.avatar[data-mood="wink"], .avatar-link:hover .avatar, .avatar-link:focus-visible .avatar)
+  .avatar-brow {
+  transform: translateY(3px) rotate(4deg);
+}
+
+.avatar[data-mood="smile"] :is(.avatar-mouth, .avatar-lip) {
+  opacity: 0;
+}
+
+.avatar[data-mood="smile"] .avatar-grin {
+  opacity: 1;
+}
+
+.avatar[data-mood="smile"] .avatar-eye {
+  transform: scaleY(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar * {
+    transition: none !important;
+  }
+}
+
 /* Mozgás: csak ha a felhasználó nem kért csökkentett mozgást. */
 @media (prefers-reduced-motion: no-preference) {
   .enter {
@@ -182,12 +367,6 @@
     /* A fejezetek görgetéshez kötött mozgása (a Section komponens JS-tartaléka helyett). */
     .section-scope {
       view-timeline-name: --section;
-    }
-
-    .section-numeral {
-      animation: section-numeral linear both;
-      animation-timeline: --section;
-      animation-range: cover 0% cover 100%;
     }
 
     /* A szakasz alja a nézet 55%-ától a tetejéig ér: ezalatt halványul el a tartalom. */
@@ -274,15 +453,6 @@
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes section-numeral {
-  from {
-    transform: translateY(40%);
-  }
-  to {
-    transform: translateY(-40%);
   }
 }
 
