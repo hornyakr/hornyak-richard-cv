@@ -1,6 +1,7 @@
 import { ConsentSettingsButton } from "@/components/consent-settings-button";
 import { MotionPauseButton } from "@/components/motion-pause-button";
 import { content } from "@/content";
+import { accessibility } from "@/content/accessibility";
 import { privacy } from "@/content/privacy";
 import type { Locale } from "@/content/types";
 import { contentUpdated } from "@/lib/site";
@@ -22,6 +23,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 className="underline-offset-4 transition-colors hover:text-accent hover:underline"
               >
                 {notice.footerLink}
+              </a>
+            </li>
+            <li>
+              <a
+                href={accessibility[locale].path}
+                className="underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                {accessibility[locale].footerLink}
               </a>
             </li>
             <li>

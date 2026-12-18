@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import { content, defaultLocale, locales } from "@/content";
-import { privacy } from "@/content/privacy";
+import type { LegalDoc } from "@/content/privacy/types";
 import type { CV, Locale } from "@/content/types";
 import { plainText } from "@/lib/typography";
 
@@ -23,6 +23,9 @@ export const contentUpdated = "2026-12-18";
 
 /** Az adatkezelési tájékoztató hatálybalépése (sitemap lastmod). */
 export const privacyUpdated = "2026-12-18";
+
+/** Az akadálymentességi nyilatkozat utolsó felülvizsgálata (sitemap lastmod). */
+export const accessibilityUpdated = "2026-12-18";
 
 /**
  * A névalakok, amelyeken a személyt keresik: magyar és angol sorrend, ékezettel és anélkül.
@@ -92,18 +95,16 @@ export const viewport: Viewport = {
 };
 
 /** Az adatkezelési tájékoztató metaadatai; a többit a nyelv gyökér-layoutja adja. */
-export function buildPrivacyMetadata(locale: Locale): Metadata {
-  const notice = privacy[locale];
+export function buildLegalMetadata(docs: Record<Locale, LegalDoc>, locale: Locale): Metadata {
+  const notice = docs[locale];
   return {
     title: notice.metaTitle,
     description: notice.metaDescription,
     alternates: {
       canonical: notice.path,
       languages: {
-        ...Object.fromEntries(
-          locales.map((other) => [content[other].htmlLang, privacy[other].path]),
-        ),
-        "x-default": privacy[defaultLocale].path,
+        ...Object.fromEntries(locales.map((other) => [content[other].htmlLang, docs[other].path])),
+        "x-default": docs[defaultLocale].path,
       },
     },
     openGraph: {

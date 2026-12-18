@@ -123,7 +123,10 @@ function run(
   });
 }
 
-const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// A rendszer mozgáscsökkentése vagy az oldalon kért szüneteltetés (lásd motion-pause.ts).
+const reducedMotion = () =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  document.documentElement.dataset.motion === "paused";
 
 /** A fejezet, amelyben most állunk, és hogy mennyire vagyunk benne (px). */
 function currentPosition(): Pick<Swap, "index" | "offset"> {

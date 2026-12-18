@@ -1,8 +1,17 @@
 import type { MetadataRoute } from "next";
 
 import { content, locales } from "@/content";
+import { accessibility } from "@/content/accessibility";
 import { privacy } from "@/content/privacy";
-import { contentUpdated, languageAlternates, privacyUpdated, siteUrl } from "@/lib/site";
+import type { LegalDoc } from "@/content/privacy/types";
+import type { Locale } from "@/content/types";
+import {
+  accessibilityUpdated,
+  contentUpdated,
+  languageAlternates,
+  privacyUpdated,
+  siteUrl,
+} from "@/lib/site";
 
 const absolute = (path: string) => new URL(path, siteUrl).toString();
 
@@ -11,19 +20,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const languages = Object.fromEntries(
     Object.entries(languageAlternates).map(([lang, path]) => [lang, absolute(path)]),
   );
-  const privacyLanguages = Object.fromEntries(
-    locales.map((locale) => [content[locale].htmlLang, absolute(privacy[locale].path)]),
-  );
+  const legal = (docs: Record<Locale, LegalDoc>, lastModified: string) => {
+    const docLanguages = Object.fromEntries(
+      locales.map((locale) => [content[locale].htmlLang, absolute(docs[locale].path)]),
+    );
+    return locales.map((locale) => ({
+      url: absolute(docs[locale].path),
+      lastModified,
+      alternates: { languages: docLanguages },
+    }));
+  };
   return [
     ...locales.map((locale) => ({
       url: absolute(content[locale].path),
       lastModified: contentUpdated,
       alternates: { languages },
     })),
-    ...locales.map((locale) => ({
-      url: absolute(privacy[locale].path),
-      lastModified: privacyUpdated,
-      alternates: { languages: privacyLanguages },
-    })),
+    ...legal(privacy, privacyUpdated),
+    ...legal(accessibility, accessibilityUpdated),
   ];
 }

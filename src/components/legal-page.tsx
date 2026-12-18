@@ -5,12 +5,13 @@ import { SkyBackground } from "@/components/sky-background";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { content, locales } from "@/content";
 import { privacy } from "@/content/privacy";
+import type { LegalDoc } from "@/content/privacy/types";
 import type { Locale } from "@/content/types";
 
-/** Az adatkezelési tájékoztató a megadott nyelven. */
-export function PrivacyPage({ locale }: { locale: Locale }) {
+/** Jogi jellegű szöveges oldal (adatkezelés, akadálymentesség) a megadott nyelven. */
+export function LegalPage({ locale, docs }: { locale: Locale; docs: Record<Locale, LegalDoc> }) {
   const cv = content[locale];
-  const notice = privacy[locale];
+  const notice = docs[locale];
 
   return (
     <>
@@ -28,12 +29,12 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
           className="text-sm font-medium text-ink-heading underline-offset-4 transition-colors hover:text-accent hover:underline"
         >
           <span aria-hidden="true">← </span>
-          {notice.backToCv}
+          {privacy[locale].backToCv}
         </a>
         <div className="flex items-center gap-2">
           <LanguageSwitcher
             paths={
-              Object.fromEntries(locales.map((l) => [l, privacy[l].path])) as Record<Locale, string>
+              Object.fromEntries(locales.map((l) => [l, docs[l].path])) as Record<Locale, string>
             }
           />
           <ThemeToggle />

@@ -17,6 +17,8 @@ const PAGES = [
   { path: "/en", lang: "en", home: true },
   { path: "/adatkezeles", lang: "hu" },
   { path: "/en/privacy", lang: "en" },
+  { path: "/akadalymentesseg", lang: "hu" },
+  { path: "/en/accessibility", lang: "en" },
 ];
 /** Minden kezdőlap nyers HTML-jében benne kell lennie (név, szerep, névváltozatok). */
 const MUST_CONTAIN = {

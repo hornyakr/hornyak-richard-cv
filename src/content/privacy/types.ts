@@ -18,8 +18,8 @@ export type ConsentCopy = {
   settings: string;
 };
 
-/** Az adatkezelési tájékoztató és a hozzá tartozó felületi szövegek egy nyelven. */
-export type PrivacyCopy = {
+/** Jogi jellegű szöveges oldal (adatkezelés, akadálymentesség) egy nyelven. */
+export type LegalDoc = {
   locale: Locale;
   path: string;
   metaTitle: string;
@@ -29,7 +29,12 @@ export type PrivacyCopy = {
   updated: string;
   intro: string;
   sections: PrivacySection[];
-  backToCv: string;
+  /** A lábléc hivatkozásának szövege. */
   footerLink: string;
+};
+
+/** Az adatkezelési tájékoztató és a hozzá tartozó felületi szövegek egy nyelven. */
+export type PrivacyCopy = LegalDoc & {
+  backToCv: string;
   consent: ConsentCopy;
 };
