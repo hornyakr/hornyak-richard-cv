@@ -45,7 +45,7 @@ export function Hero({ cv }: { cv: CV }) {
             <span aria-hidden="true" className="mx-2.5 text-line-strong">
               |
             </span>
-            <span className="sr-only"> – </span>
+            <span className="sr-only">, </span>
             <span className="text-ink-heading">{roleSecondary}</span>
           </p>
 

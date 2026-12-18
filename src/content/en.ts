@@ -65,8 +65,6 @@ export const en: CV = {
     opensInNewTab: "(opens in a new tab)",
     themeToDark: "Switch to dark theme",
     themeToLight: "Switch to light theme",
-    themeDarkTitle: "Dark theme",
-    themeLightTitle: "Light theme",
     languageSwitcher: "Language",
     workflowTitle: "Workflow",
     workflowBadge: "rule-driven",
@@ -98,10 +96,42 @@ export const en: CV = {
     copyEmail: "Copy email address",
     copied: "Copied",
     builtWith: "Built with Next.js, TypeScript, Tailwind CSS and Motion",
+    footerNav: "Notices and settings",
+    pauseMotion: "Pause animations",
+    resumeMotion: "Play animations",
+    updated: "Updated: {date}",
   },
   name: "Richárd Hornyák",
   role: "Technical Business Analyst | Web and Low-code Developer",
   roleParts: ["Technical Business Analyst", "Web and Low-code Developer"],
+  titleRole: "Technical Business Analyst, Low-code Developer",
+  faq: {
+    id: "faq",
+    eyebrow: "In brief",
+    title: "Frequently asked questions",
+    items: [
+      {
+        question: "Who is Richárd Hornyák?",
+        answer:
+          "Richárd Hornyák (Hornyák Richárd in Hungarian name order, Richard Hornyak without accents) is a Technical Business Analyst and web and low-code developer based in Székesfehérvár and Budapest, Hungary. He has five years of experience in business administration, document management and internal enterprise systems, as well as web applications.",
+      },
+      {
+        question: "How can he help on a project?",
+        answer:
+          "He uncovers business needs in client interviews and turns them into functional specifications, BPMN process models and data models. He hands the plan to the development team or builds it himself: most recently in Spartan Code’s in-house low-code framework, and in JavaScript and TypeScript in his personal projects. He also supports user acceptance testing (UAT).",
+      },
+      {
+        question: "What professional experience does he have?",
+        answer:
+          "From 2024 to 2026 he was a Technical Business Analyst and low-code developer at Spartan Code Zrt., where he set up full, legally compliant document management in two public-authority systems. From 2021 to 2024 he worked as a web developer and business planner at Echobase Kft. He has worked on sixteen projects so far: seven client, five internal and four personal.",
+      },
+      {
+        question: "Which tools and technologies does he use?",
+        answer:
+          "For analysis and design: Jira, Confluence, Figma and draw.io; for methodology: Agile/Scrum, BPMN, UML and UAT. For development: JavaScript, SQL, MongoDB and REST APIs, and in his personal projects TypeScript, React, Next.js, Prisma and PostgreSQL.",
+      },
+    ],
+  },
   location: "Székesfehérvár / Budapest, Hungary",
   localities: ["Székesfehérvár", "Budapest"],
   email: "hornyak.richard94@gmail.com",
@@ -148,7 +178,7 @@ export const en: CV = {
   profile: {
     lead: "Technical Business Analyst with a web and low-code development background and five years of experience in business administration, document management and internal enterprise systems, as well as web applications.",
     body: [
-      "I uncover business needs in client interviews and turn them into functional specifications, process and data models. I then hand the plan to the development team or develop it myself: most recently in a JavaScript-based low-code framework with SQL, MongoDB and REST APIs, previously in PHP/Symfony and JavaScript.",
+      "I uncover business needs in client interviews and turn them into functional specifications, process and data models. I then hand the plan to the development team or develop it myself: most recently in my previous employer’s JavaScript-based low-code framework with SQL, MongoDB and REST APIs, previously in PHP/Symfony and JavaScript.",
       "I have taken several projects from the first interview to go-live on my own.",
     ],
     aiNote:
@@ -382,13 +412,13 @@ export const en: CV = {
     { title: "Analysis and design", items: ["Jira", "Confluence", "Figma", "draw.io"] },
     { title: "Methodology", items: ["Agile / Scrum", "BPMN", "UML", "UAT"] },
     {
-      title: "Daily development",
+      title: "Development at work",
       items: [
         "JavaScript",
         "SQL",
         "MongoDB",
         "REST API",
-        "In-house low-code framework",
+        "Spartan Code’s in-house low-code framework",
         "Git",
         "Postman",
       ],

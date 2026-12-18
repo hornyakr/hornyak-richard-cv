@@ -4,6 +4,8 @@ import { Hero } from "@/components/hero";
 import { DownloadIcon, GitHubIcon, MailIcon, MapPinIcon, SparkIcon } from "@/components/icons";
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { Section } from "@/components/section";
+import { LanguageSwapArrival } from "@/components/language-swap";
+import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SkyBackground } from "@/components/sky-background";
@@ -132,7 +134,8 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {group.emphasis && <SparkIcon className="text-sm text-accent" />}
                   {group.title}
                 </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                {/* role="list": a Safari a jelölő nélküli listát különben nem listaként olvassa fel. */}
+                <ul role="list" className="mt-4 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
                       key={item}
@@ -242,9 +245,25 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
           </div>
         </Section>
+
+        <Section id={cv.faq.id} eyebrow={cv.faq.eyebrow} title={cv.faq.title}>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {cv.faq.items.map((item) => (
+              <li key={item.question} className="reveal card p-6">
+                <h3 className="font-display text-lg font-semibold tracking-tight text-ink-heading">
+                  {item.question}
+                </h3>
+                <p className="mt-2 leading-relaxed text-ink-muted">{item.answer}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
       </main>
 
       <SiteFooter locale={locale} />
+      {/* Az oldal tartalmával együtt hidratálódik: utána indulhat a nyelvváltós dekódolás. */}
+      <RevealObserver />
+      <LanguageSwapArrival />
     </>
   );
 }

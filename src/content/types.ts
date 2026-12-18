@@ -112,8 +112,6 @@ export type UiCopy = {
   opensInNewTab: string;
   themeToDark: string;
   themeToLight: string;
-  themeDarkTitle: string;
-  themeLightTitle: string;
   languageSwitcher: string;
   workflowTitle: string;
   workflowBadge: string;
@@ -135,6 +133,13 @@ export type UiCopy = {
   copyEmail: string;
   copied: string;
   builtWith: string;
+  /** Az animációk szüneteltetése és újraindítása (lábléc). */
+  /** A lábléc jogi hivatkozásainak navigációs neve. */
+  footerNav: string;
+  pauseMotion: string;
+  resumeMotion: string;
+  /** A lábléc frissítési sora, `{date}` helyőrzővel. */
+  updated: string;
 };
 
 export type CV = {
@@ -153,6 +158,15 @@ export type CV = {
   name: string;
   role: string;
   roleParts: [string, string];
+  /** A böngészőlap és a keresőtalálat címének szerep-része (a teljes cím kb. 60 karakter). */
+  titleRole: string;
+  /** Gyakori kérdések: önálló, idézhető válaszok (keresők és AI-asszisztensek is ezt olvassák). */
+  faq: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    items: { question: string; answer: string }[];
+  };
   location: string;
   /** A település(ek) külön, a strukturált adathoz. */
   localities: string[];

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 
 import { CheckIcon, SparkIcon } from "@/components/icons";
 import { useContent } from "@/components/content-provider";
+import { useMotionPaused } from "@/lib/motion-pause";
 import { useReducedMotionSafe } from "@/lib/use-media-query";
 import { useSlideFromPrevious, type Box } from "@/lib/use-slide-from-previous";
 
@@ -25,7 +26,8 @@ function ActiveDot({ memoryRef }: { memoryRef: RefObject<Box | null> }) {
 /** A munkafolyamat lépései, egy finoman végigfutó kiemeléssel. */
 export function WorkflowCard() {
   const { cv } = useContent();
-  const reduceMotion = useReducedMotionSafe();
+  const paused = useMotionPaused();
+  const reduceMotion = useReducedMotionSafe() || paused;
   const steps = cv.workflowSteps;
   const [current, setCurrent] = useState(0);
   const dotMemory = useRef<Box | null>(null);

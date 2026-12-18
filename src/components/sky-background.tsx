@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DaySky } from "@/components/day-sky";
 import { NightSky } from "@/components/night-sky";
 import { CYCLE_MS, type DayCycle } from "@/lib/day-cycle";
+import { stillMotion } from "@/lib/motion-pause";
 
 type Theme = "light" | "dark";
 
@@ -84,8 +85,9 @@ function Sky({ theme }: { theme: Theme }) {
 
     paint();
     if (state.dusk !== target) {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        frame = requestAnimationFrame(finish);
+      // Csökkentett mozgásnál vagy szüneteltetett animációknál a téma azonnal vált.
+      if (stillMotion().matches) {
+        finish();
       } else {
         // Félbeszakított átmenetnél a nap ugyanazon az íven fordul vissza.
         if (!state.running) state.path = target ? "set" : "rise";
@@ -135,7 +137,10 @@ function Sky({ theme }: { theme: Theme }) {
 
   const moving = settled !== theme;
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="sky-root pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
       {(theme === "light" || moving) && <DaySky cycle={cycle} />}
       {(theme === "dark" || moving) && (
         <div ref={night} className="absolute inset-0 origin-bottom">

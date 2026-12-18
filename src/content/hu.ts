@@ -67,8 +67,6 @@ export const hu: CV = {
     opensInNewTab: "(új lapon nyílik)",
     themeToDark: "Váltás sötét témára",
     themeToLight: "Váltás világos témára",
-    themeDarkTitle: "Sötét téma",
-    themeLightTitle: "Világos téma",
     languageSwitcher: "Nyelv",
     workflowTitle: "Munkafolyamat",
     workflowBadge: "szabályvezérelt",
@@ -100,10 +98,42 @@ export const hu: CV = {
     copyEmail: "E-mail-cím másolása",
     copied: "Kimásolva",
     builtWith: "Next.js, TypeScript, Tailwind CSS és Motion",
+    footerNav: "Tájékoztatók és beállítások",
+    pauseMotion: "Animációk szüneteltetése",
+    resumeMotion: "Animációk indítása",
+    updated: "Frissítve: {date}",
   },
   name: "Hornyák Richárd",
   role: "Technical Business Analyst | Web- és low-code fejlesztő",
   roleParts: ["Technical Business Analyst", "Web- és low-code fejlesztő"],
+  titleRole: "Technical Business Analyst, low-code fejlesztő",
+  faq: {
+    id: "gyik",
+    eyebrow: "Röviden",
+    title: "Gyakori kérdések",
+    items: [
+      {
+        question: "Ki Hornyák Richárd?",
+        answer:
+          "Hornyák Richárd (angol sorrendben Richárd Hornyák, ékezetek nélkül Richard Hornyak) Technical Business Analyst, web- és low-code fejlesztő Székesfehérvárról és Budapestről. Öt éve dolgozik ügyviteli, iratkezelési és belső vállalati rendszerek, valamint webalkalmazások területén.",
+      },
+      {
+        question: "Miben tud segíteni egy projektben?",
+        answer:
+          "Megrendelői interjúkon feltárja az üzleti igényeket, ezekből funkcionális specifikációt, BPMN-folyamatmodellt és adatmodellt készít. A tervet átadja a fejlesztőcsapatnak, vagy maga fejleszti le: legutóbb a Spartan Code saját low-code keretrendszerében, a saját projektjeiben JavaScript és TypeScript környezetben. A felhasználói elfogadást (UAT) is támogatja.",
+      },
+      {
+        question: "Milyen szakmai tapasztalata van?",
+        answer:
+          "2024 és 2026 között a Spartan Code Zrt.-nél volt Technical Business Analyst és low-code fejlesztő; két hatósági rendszerben teljes körű, jogszabálynak megfelelő iratkezelést alakított ki. 2021 és 2024 között az Echobase Kft.-nél webfejlesztőként és üzleti tervezőként dolgozott. Eddig tizenhat projektben vett részt: hét megrendelői, öt belső és négy saját projektben.",
+      },
+      {
+        question: "Milyen eszközökkel és technológiákkal dolgozik?",
+        answer:
+          "Elemzéshez és tervezéshez Jira, Confluence, Figma és draw.io, módszertanban Agile/Scrum, BPMN, UML és UAT. Fejlesztésben JavaScript, SQL, MongoDB és REST API, a saját projektjeiben TypeScript, React, Next.js, Prisma és PostgreSQL.",
+      },
+    ],
+  },
   location: "Székesfehérvár / Budapest",
   localities: ["Székesfehérvár", "Budapest"],
   email: "hornyak.richard94@gmail.com",
@@ -149,7 +179,7 @@ export const hu: CV = {
   profile: {
     lead: "Technical Business Analyst vagyok, web- és low-code fejlesztői háttérrel, öt év tapasztalattal ügyviteli, iratkezelési és belső vállalati rendszerek, valamint webalkalmazások területén.",
     body: [
-      "Megrendelői interjúkon tárom fel az üzleti igényeket, ezekből funkcionális specifikációt, folyamat- és adatmodellt készítek. A tervet átadom a fejlesztőcsapatnak, vagy magam fejlesztem le: legutóbb JavaScript-alapú low-code keretrendszerben, SQL-lel, MongoDB-vel és REST API-kkal, korábban PHP/Symfony és JavaScript környezetben.",
+      "Megrendelői interjúkon tárom fel az üzleti igényeket, ezekből funkcionális specifikációt, folyamat- és adatmodellt készítek. A tervet átadom a fejlesztőcsapatnak, vagy magam fejlesztem le: legutóbb az előző munkahelyem JavaScript-alapú low-code keretrendszerében, SQL-lel, MongoDB-vel és REST API-kkal, korábban PHP/Symfony és JavaScript környezetben.",
       "Több projektet az első interjútól az élesítésig egyedül vittem végig.",
     ],
     aiNote:
@@ -383,13 +413,13 @@ export const hu: CV = {
     { title: "Elemzés és tervezés", items: ["Jira", "Confluence", "Figma", "draw.io"] },
     { title: "Módszertan", items: ["Agile / Scrum", "BPMN", "UML", "UAT"] },
     {
-      title: "Napi fejlesztés",
+      title: "Munkahelyi fejlesztés",
       items: [
         "JavaScript",
         "SQL",
         "MongoDB",
         "REST API",
-        "Saját fejlesztésű low-code keretrendszer",
+        "Spartan Code saját low-code keretrendszere",
         "Git",
         "Postman",
       ],

@@ -1,11 +1,12 @@
-import { PrivacyPage } from "@/components/privacy-page";
-import { buildPrivacyMetadata } from "@/lib/site";
+import { LegalPage } from "@/components/legal-page";
+import { privacy } from "@/content/privacy";
+import { buildLegalMetadata } from "@/lib/site";
 
 // A teljes oldal build időben generálódik; kérésidejű renderelés nem kerülhet bele.
 export const ensureStatic = "navigation";
 
-export const metadata = buildPrivacyMetadata("en");
+export const metadata = buildLegalMetadata(privacy, "en");
 
 export default function Page() {
-  return <PrivacyPage locale="en" />;
+  return <LegalPage locale="en" docs={privacy} />;
 }
