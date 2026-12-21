@@ -1,6 +1,6 @@
 import { content, locales } from "@/content";
 import type { CV } from "@/content/types";
-import { contentUpdated, nameForms, pageTitle, siteUrl } from "@/lib/site";
+import { contentUpdatedAt, nameForms, pageTitle, siteUrl } from "@/lib/site";
 
 const absolute = (path: string) => new URL(path, siteUrl).toString();
 
@@ -30,7 +30,7 @@ export function profileJsonLd(cv: CV) {
         name: pageTitle(cv),
         description: cv.metaDescription,
         inLanguage: cv.htmlLang,
-        dateModified: contentUpdated,
+        dateModified: contentUpdatedAt,
         mainEntity: { "@id": personId },
         isPartOf: { "@id": websiteId },
       },

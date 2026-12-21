@@ -196,7 +196,12 @@ for (const page of PAGES) {
     check(types.filter((t) => t === "Person").length === 1, "pontosan egy Person csomópont");
     const profile = graph.find((n) => n["@type"] === "ProfilePage");
     check(profile?.inLanguage === page.lang, `ProfilePage inLanguage = ${page.lang}`);
-    check(Boolean(profile?.dateModified), "ProfilePage dateModified");
+    check(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(
+        profile?.dateModified ?? "",
+      ),
+      "ProfilePage dateModified időponttal és időzónával",
+    );
     if (person) {
       persons.set(page.path, person["@id"]);
       const names = [person.name, ...(person.alternateName ?? [])];

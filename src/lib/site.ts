@@ -20,8 +20,14 @@ export const siteUrl = resolveSiteUrl();
 export const pageTitle = (cv: CV) => `${cv.name} – ${cv.titleRole}`;
 export const pageDescription = (cv: CV) => plainText(cv.metaDescription);
 
-/** A tartalom utolsó érdemi frissítése (sitemap, strukturált adat). Tartalomváltozáskor léptetendő. */
-export const contentUpdated = "2026-12-18";
+/**
+ * A tartalom utolsó érdemi frissítése, időponttal és időzónával: a Google a ProfilePage
+ * dateModified mezőjében a puszta dátumot érvénytelennek jelzi. Tartalomváltozáskor léptetendő.
+ */
+export const contentUpdatedAt = "2026-12-18T13:24:22+01:00";
+
+/** Ugyanez csak dátumként (sitemap, lábléc, llms.txt). */
+export const contentUpdated = contentUpdatedAt.slice(0, 10);
 
 /** Az adatkezelési tájékoztató hatálybalépése (sitemap lastmod). */
 export const privacyUpdated = "2026-12-18";
