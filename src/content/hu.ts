@@ -125,7 +125,7 @@ export const hu: CV = {
       {
         question: "Milyen szakmai tapasztalata van?",
         answer:
-          "2024 és 2026 között a Spartan Code Zrt.-nél volt Technical Business Analyst és low-code fejlesztő; két hatósági rendszerben teljes körű, jogszabálynak megfelelő iratkezelést alakított ki. 2021 és 2024 között az Echobase Kft.-nél webfejlesztőként és üzleti tervezőként dolgozott. Eddig tizenhat projektben vett részt: hét megrendelői, öt belső és négy saját projektben.",
+          "2024 és 2026 között a Spartan Code Zrt.-nél volt Technical Business Analyst és low-code fejlesztő; két hatósági rendszerben teljes körű, jogszabálynak megfelelő iratkezelést alakított ki. 2021 és 2024 között az Echobase Kft.-nél webfejlesztőként és üzleti tervezőként dolgozott. Eddig tizenkilenc projektben vett részt: hét megrendelői, öt belső és hét saját projektben.",
       },
       {
         question: "Milyen eszközökkel és technológiákkal dolgozik?",
@@ -154,9 +154,9 @@ export const hu: CV = {
       detail: "ügyviteli, iratkezelési és belső vállalati rendszerek, webalkalmazások",
     },
     {
-      value: "16",
+      value: "19",
       label: "projekt",
-      detail: "hét megrendelői, öt belső és négy saját",
+      detail: "hét megrendelői, öt belső és hét saját",
     },
     {
       value: "REST API",
@@ -349,6 +349,45 @@ export const hu: CV = {
           image: {
             src: "/projects/cegvarazs.webp",
             alt: "A Cégvarázs nyitóoldala: „Az első interjútól a működő rendszerig egy hónap”",
+          },
+        },
+        {
+          title: "Ártükör",
+          tagline: "Ajánlatkérés és tételes árösszehasonlítás, Winzarddal gyártva",
+          context: "Saját projekt, 2026 decemberétől",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "A megbízó kiírja a munkát, ajánlatot kér rá, és tételenként hasonlítja össze az árakat; ha részajánlatot is enged, tételenként más-más nyertest választhat. Zárt ajánlatnál az árakat csak a megbízó látja, ő is csak a határidő után, a vállalkozók egymásét soha. A specifikáció tizenkét területet fed le a kiírástól a jóváhagyáson, a szerződésen és a pénzügyön át a bizalmi funkciókig; a meghívásos Piactéren több cég dolgozik együtt.",
+          link: { label: "artukor-uat.vercel.app", href: "https://artukor-uat.vercel.app" },
+          image: {
+            src: "/projects/artukor.webp",
+            alt: "Az Ártükör nyitóoldala: „Ebből ez lesz.”, középen egy kész konyha képével",
+          },
+        },
+        {
+          title: "Munkahíd",
+          tagline: "Toborzási és értékesítési rendszer munkáltatóknak, Winzarddal gyártva",
+          context: "Saját projekt, 2026 decemberétől",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "Munkáltatók és diákszövetkezetek állásait viszi el helyi közösségekbe, bármilyen munkakörre. A belső rendszer a partnerszerzéstől az ajánlaton, a szerződésen és az ellenőrzött álláson át a jóváhagyott kampányig és a havi riportig vezeti a munkát. Hely, idő és bruttó bér nélkül hirdetés nem megy ki, posztolni csak ember posztol, és jelentkezői személyes adatot nem tárol: a jelentkezés a munkáltatónál történik, a rendszerben csak a darabszám marad.",
+          link: { label: "munkahid-uat.vercel.app", href: "https://munkahid-uat.vercel.app" },
+          image: {
+            src: "/projects/munkahid.webp",
+            alt: "A Munkahíd nyitóoldala: felnyitott híd, egyik oldalán álláskereső, a másikon munkáltató",
+          },
+        },
+        {
+          title: "Galerum",
+          tagline: "Kurált online galéria és piactér kortárs művészeknek, Winzarddal gyártva",
+          context: "Saját projekt, 2026 decemberétől",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "Válogatott kortárs alkotások katalógusa, ahol a galéria aktívan segít eladni. A művészt kurátor veszi fel, az alkotásait ő tölti fel és ő ad rájuk árat; a katalógusba minden mű kurátori jóváhagyás után kerül, azzal együtt, hogy volt-e szerepe benne MI-nek. A specifikáció az érdeklődéstől a rendelésen, a fizetésen és a szállításon át a művész jutalékos elszámolásáig tart; a leírásra a galéria munkatársa kérhet MI-javaslatot.",
+          link: { label: "galerum-uat.vercel.app", href: "https://galerum-uat.vercel.app" },
+          image: {
+            src: "/projects/galerum.webp",
+            alt: "A Galerum nyitóoldala: „Válogatott kortárs művészet”",
           },
         },
         {

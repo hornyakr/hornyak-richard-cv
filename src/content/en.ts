@@ -123,7 +123,7 @@ export const en: CV = {
       {
         question: "What professional experience does he have?",
         answer:
-          "From 2024 to 2026 he was a Technical Business Analyst and low-code developer at Spartan Code Zrt., where he set up full, legally compliant document management in two public-authority systems. From 2021 to 2024 he worked as a web developer and business planner at Echobase Kft. He has worked on sixteen projects so far: seven client, five internal and four personal.",
+          "From 2024 to 2026 he was a Technical Business Analyst and low-code developer at Spartan Code Zrt., where he set up full, legally compliant document management in two public-authority systems. From 2021 to 2024 he worked as a web developer and business planner at Echobase Kft. He has worked on nineteen projects so far: seven client, five internal and seven personal.",
       },
       {
         question: "Which tools and technologies does he use?",
@@ -153,9 +153,9 @@ export const en: CV = {
         "business administration, document management and internal enterprise systems, web applications",
     },
     {
-      value: "16",
+      value: "19",
       label: "projects",
-      detail: "seven client, five internal and four personal",
+      detail: "seven client, five internal and seven personal",
     },
     {
       value: "REST API",
@@ -348,6 +348,46 @@ export const en: CV = {
           image: {
             src: "/projects/cegvarazs.webp",
             alt: "Cégvarázs landing page: from the first interview to a working system in one month",
+          },
+        },
+        {
+          title: "Ártükör",
+          tagline: "Requests for Quotes and Item-by-Item Price Comparison, Built with Winzard",
+          context: "Personal project, since December 2026",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "The client posts a job, requests quotes and compares prices item by item; if partial bids are allowed, each item can have a different winner. In a sealed tender only the client sees the prices, and only after the deadline; contractors never see each other's. The specification covers twelve areas, from posting through approval, contracts and finance to trust features; on the invitation-only Marketplace several companies work together.",
+          link: { label: "artukor-uat.vercel.app", href: "https://artukor-uat.vercel.app" },
+          image: {
+            src: "/projects/artukor.webp",
+            alt: "Ártükör landing page: “This becomes that”, with a finished kitchen in the middle",
+          },
+        },
+        {
+          title: "Munkahíd",
+          tagline: "Recruitment and Sales System for Employers, Built with Winzard",
+          context: "Personal project, since December 2026",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "It takes the vacancies of employers and student cooperatives to local communities, for any kind of job. The internal system guides the work from winning a partner through offer, contract and checked vacancy to an approved campaign and the monthly report. No ad goes out without place, time and gross pay, only people post, and no applicant personal data is stored: people apply at the employer, and the system keeps only the count.",
+          link: { label: "munkahid-uat.vercel.app", href: "https://munkahid-uat.vercel.app" },
+          image: {
+            src: "/projects/munkahid.webp",
+            alt: "Munkahíd landing page: an open bridge with a job seeker on one side and an employer on the other",
+          },
+        },
+        {
+          title: "Galerum",
+          tagline:
+            "Curated Online Gallery and Marketplace for Contemporary Artists, Built with Winzard",
+          context: "Personal project, since December 2026",
+          tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+          description:
+            "A catalogue of selected contemporary works where the gallery actively helps to sell. A curator admits each artist, who uploads the works and sets their prices; every work enters the catalogue only after curatorial approval, together with whether AI played a part in it. The specification runs from enquiry through order, payment and shipping to the artist's commission-based settlement; gallery staff can request an AI suggestion for the description.",
+          link: { label: "galerum-uat.vercel.app", href: "https://galerum-uat.vercel.app" },
+          image: {
+            src: "/projects/galerum.webp",
+            alt: "Galerum landing page: “Selected contemporary art”",
           },
         },
         {
