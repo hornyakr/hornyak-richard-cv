@@ -71,6 +71,8 @@ export type Project = {
 
 export type ProjectImage = {
   src: string;
+  /** Screenshot of the site's dark theme; shown instead of `src` in dark mode. */
+  darkSrc?: string;
   alt: string;
 };
 

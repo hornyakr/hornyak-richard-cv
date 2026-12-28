@@ -29,15 +29,31 @@ function Tags({ tags }: { tags: readonly string[] }) {
  */
 function ProjectCover({ project }: { project: Project }) {
   const image = project.image!;
-  const picture = (
-    <Image
-      src={image.src}
-      alt={image.alt}
-      width={1280}
-      height={800}
-      sizes="(min-width: 1024px) 32rem, (min-width: 768px) 45vw, 92vw"
-      className="h-[clamp(7rem,22svh,15rem)] w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover/cover:scale-[1.03]"
-    />
+  const imageClass =
+    "h-[clamp(7rem,22svh,15rem)] w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover/cover:scale-[1.03]";
+  const imageProps = {
+    width: 1280,
+    height: 800,
+    sizes: "(min-width: 1024px) 32rem, (min-width: 768px) 45vw, 92vw",
+  };
+  // Both variants are lazy, so the hidden one is only fetched after a theme switch.
+  const picture = image.darkSrc ? (
+    <>
+      <Image
+        {...imageProps}
+        alt={image.alt}
+        src={image.src}
+        className={`${imageClass} dark:hidden`}
+      />
+      <Image
+        {...imageProps}
+        alt={image.alt}
+        src={image.darkSrc}
+        className={`${imageClass} hidden dark:block`}
+      />
+    </>
+  ) : (
+    <Image {...imageProps} alt={image.alt} src={image.src} className={imageClass} />
   );
   return (
     <div className="mb-5 overflow-hidden rounded-xl border border-line bg-surface-muted">

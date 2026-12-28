@@ -347,7 +347,8 @@ export const hu: CV = {
             "Dokumentációt, folyamatfejlesztést, digitalizációt és egyedi szoftvert kínáló oldal, mögötte saját, folyamatosan bővülő ügyviteli rendszerrel. A CRM az érdeklődőtől az igényfelmérésen és az ajánlaton át a szerződésig és a projektig követi az ügyfelet, pályázatfigyeléssel, cégadatokkal és kampányokkal.",
           link: { label: "cegvarazs-uat.vercel.app", href: "https://cegvarazs-uat.vercel.app" },
           image: {
-            src: "/projects/cegvarazs.webp",
+            src: "/projects/cegvarazs-light.webp",
+            darkSrc: "/projects/cegvarazs-dark.webp",
             alt: "A Cégvarázs nyitóoldala: „Az első interjútól a működő rendszerig egy hónap”",
           },
         },
@@ -360,7 +361,8 @@ export const hu: CV = {
             "A megbízó kiírja a munkát, ajánlatot kér rá, és tételenként hasonlítja össze az árakat; ha részajánlatot is enged, tételenként más-más nyertest választhat. Zárt ajánlatnál az árakat csak a megbízó látja, ő is csak a határidő után, a vállalkozók egymásét soha. A specifikáció tizenkét területet fed le a kiírástól a jóváhagyáson, a szerződésen és a pénzügyön át a bizalmi funkciókig; a meghívásos Piactéren több cég dolgozik együtt.",
           link: { label: "artukor-uat.vercel.app", href: "https://artukor-uat.vercel.app" },
           image: {
-            src: "/projects/artukor.webp",
+            src: "/projects/artukor-light.webp",
+            darkSrc: "/projects/artukor-dark.webp",
             alt: "Az Ártükör nyitóoldala: „Ebből ez lesz.”, középen egy kész konyha képével",
           },
         },
@@ -373,7 +375,8 @@ export const hu: CV = {
             "Munkáltatók és diákszövetkezetek állásait viszi el helyi közösségekbe, bármilyen munkakörre. A belső rendszer a partnerszerzéstől az ajánlaton, a szerződésen és az ellenőrzött álláson át a jóváhagyott kampányig és a havi riportig vezeti a munkát. Hely, idő és bruttó bér nélkül hirdetés nem megy ki, posztolni csak ember posztol, és jelentkezői személyes adatot nem tárol: a jelentkezés a munkáltatónál történik, a rendszerben csak a darabszám marad.",
           link: { label: "munkahid-uat.vercel.app", href: "https://munkahid-uat.vercel.app" },
           image: {
-            src: "/projects/munkahid.webp",
+            src: "/projects/munkahid-light.webp",
+            darkSrc: "/projects/munkahid-dark.webp",
             alt: "A Munkahíd nyitóoldala: felnyitott híd, egyik oldalán álláskereső, a másikon munkáltató",
           },
         },
@@ -441,7 +444,8 @@ export const hu: CV = {
             href: "https://ingatlan-portal-five.vercel.app",
           },
           image: {
-            src: "/projects/ingatlan-portal.webp",
+            src: "/projects/ingatlan-portal-light.webp",
+            darkSrc: "/projects/ingatlan-portal-dark.webp",
             alt: "Az Ingatlan Portál nyitóoldala ingatlankeresővel",
           },
         },
