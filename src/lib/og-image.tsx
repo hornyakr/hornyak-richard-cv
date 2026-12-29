@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 
 import { content } from "@/content";
 import type { Locale } from "@/content/types";
+import { findProject } from "@/lib/projects";
+import { plainText } from "@/lib/typography";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -73,6 +75,40 @@ export function renderOgImage(locale: Locale) {
           </div>
         ))}
       </div>
+    </div>,
+    ogSize,
+  );
+}
+
+/** Egy projektoldal megosztási képe: a projekt címe és alcíme, alul a névvel. */
+export function renderProjectOgImage(locale: Locale, slug: string) {
+  const cv = content[locale];
+  const project = findProject(locale, slug)?.project;
+  if (!project) return renderOgImage(locale);
+  return new ImageResponse(
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: 72,
+        background: "linear-gradient(135deg, #061113 0%, #0c2a2b 55%, #155b55 100%)",
+        color: "#f2f8f7",
+        fontFamily: "sans-serif",
+      }}
+    >
+      <div style={{ fontSize: 26, color: "#9db3b3" }}>{plainText(project.context)}</div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>
+          {plainText(project.title)}
+        </div>
+        <div style={{ marginTop: 24, fontSize: 36, color: "#7ad8cb" }}>
+          {plainText(project.tagline)}
+        </div>
+      </div>
+      <div style={{ fontSize: 30 }}>{`${cv.name} – ${cv.roleParts[0]}`}</div>
     </div>,
     ogSize,
   );

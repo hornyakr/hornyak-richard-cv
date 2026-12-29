@@ -1,10 +1,4 @@
-"use client";
-
-import { m, useScroll, useTransform } from "motion/react";
-import { useRef, type ReactNode } from "react";
-
-import { useReducedMotionSafe } from "@/lib/use-media-query";
-import { useScrollTimelineSupport } from "@/lib/use-scroll-timeline";
+import type { ReactNode } from "react";
 
 type SectionProps = {
   id: string;
@@ -13,49 +7,23 @@ type SectionProps = {
   intro?: string;
   children: ReactNode;
   className?: string;
-  /** Kilépéskor a tartalom elhalványul (rögzített elemeknél kikapcsolandó). */
-  exitEffect?: boolean;
 };
 
 /**
- * Fejezet: kilépéskor a tartalom elhalványul, átadva a helyet a következőnek. (Zsugorítás nélkül:
- * a nem egész skála törtpixelre tolta a kártyák 1 px-es szegélyét, és az alsó elmosódott.)
+ * Fejezet. A tartalom átlátszósága szándékosan nem függ a görgetéstől: a korábbi, kilépéskor
+ * elhalványító hatás Safariban beragadhatott, és a fejezet halvány maradt.
  */
-export function Section({
-  id,
-  eyebrow,
-  title,
-  intro,
-  children,
-  className,
-  exitEffect = true,
-}: SectionProps) {
-  const ref = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotionSafe();
-  // Görgetésvezérelt CSS-animációval a kilépő halványítás JS nélkül, a görgetéssel szinkronban
-  // fut (lásd globals.css); különben a Motion-os tartalék.
-  const cssDriven = useScrollTimelineSupport();
-  const jsDriven = !reduceMotion && !cssDriven;
+export function Section({ id, eyebrow, title, intro, children, className }: SectionProps) {
   const headingId = `${id}-title`;
-
-  const { scrollYProgress: exitProgress } = useScroll({
-    target: ref,
-    offset: ["end 55%", "end start"],
-  });
-  const exitOpacity = useTransform(exitProgress, [0, 1], [1, 0.2]);
 
   return (
     <section
-      ref={ref}
       id={id}
       aria-labelledby={headingId}
       tabIndex={-1}
-      className={`section-scope relative isolate overflow-x-clip py-20 outline-none sm:py-28 ${className ?? ""}`}
+      className={`relative isolate overflow-x-clip py-20 outline-none sm:py-28 ${className ?? ""}`}
     >
-      <m.div
-        style={jsDriven && exitEffect ? { opacity: exitOpacity } : undefined}
-        className={`section-shell ${exitEffect ? "section-exit" : ""}`}
-      >
+      <div className="section-shell">
         <header className="reveal mb-12 max-w-3xl sm:mb-16">
           <p className="eyebrow">{eyebrow}</p>
           <h2
@@ -69,7 +37,7 @@ export function Section({
           )}
         </header>
         {children}
-      </m.div>
+      </div>
     </section>
   );
 }

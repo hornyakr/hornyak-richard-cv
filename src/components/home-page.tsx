@@ -113,7 +113,6 @@ export function HomePage({ locale }: { locale: Locale }) {
           title={sections.projects.title}
           intro={sections.projects.intro}
           className="border-y border-line bg-bg-elevated/55"
-          exitEffect={false}
         >
           <ProjectsShowcase />
         </Section>

@@ -12,6 +12,7 @@ export const hu: CV = {
   htmlLang: "hu",
   ogLocale: "hu_HU",
   path: "/",
+  projectsPath: "/projektek",
   languageCode: "HU",
   languageName: "Magyar",
   sections: {
@@ -92,6 +93,13 @@ export const hu: CV = {
       "tíz",
     ],
     scrollHint: "görgessen tovább →",
+    projectDetails: "Részletek",
+    allProjects: "Minden projekt",
+    previousProject: "Előző projekt",
+    nextProject: "Következő projekt",
+    projectPager: "Lapozás a projektek között",
+    breadcrumb: "Morzsamenü",
+    projectContact: "Kérdése van a projektről?",
     languagesTitle: "Nyelvtudás",
     otherTitle: "Egyéb",
     contactIntro: "Keressen e-mailben, vagy töltse le a teljes önéletrajzot PDF-ben.",
@@ -273,21 +281,29 @@ export const hu: CV = {
       featured: true,
       projects: [
         {
+          id: "ai-workbench",
+          slug: "ai-workbench",
           title: "AI Workbench",
           tagline: "Szabályvezérelt AI-munkafolyamat",
+          highlight:
+            "AI-ágensek munkáját vezeti végig szakmai szabályok mentén a fejlesztésen, jegykezeléssel, ütközéskezeléssel és kötelező ellenőrzéssel.",
           context: "Saját projekt, 2026 októberétől",
           tags: ["Claude Code", "Codex", "MCP", "PostgreSQL", "TypeScript"],
           description:
-            "AI-ágensek munkáját szakmai szabályok mentén vezeti végig a fejlesztési folyamaton: jegykezelés, párhuzamos munkamenetek ütközéskezelése, szabálykapuk, modellválasztás, ráfordítás-könyvelés, review és tanulási hurok. A fájlalapú első változatból (Markdown, YAML, szkriptek) PostgreSQL-alapú szolgáltatást és MCP-szervert építettem; a Winzard fejlesztése ezen fut. Célom a minta kiterjesztése más szakmákra.",
+            "AI-ágensek munkáját szakmai szabályok mentén vezeti végig a fejlesztési folyamaton: jegykezelés, párhuzamos munkamenetek ütközéskezelése, szabálykapuk, modellválasztás, ráfordítás-könyvelés, review és tanulási hurok.",
           isPrivate: true,
         },
         {
+          id: "winzard-platform",
+          slug: "winzard-platform",
           title: "Winzard Platform",
           tagline: "Specifikációvezérelt alkalmazásgyártás az interjútól a kiadásig",
+          highlight:
+            "Interjúkból jóváhagyott specifikáció készül, abból pedig automatikusan a dokumentáció és maga az alkalmazás.",
           context: "Saját projekt, 2026 júliusától",
           tags: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "Docker"],
           description:
-            "A Winzard gyártási lánca és a Tervező egy platformba egyesült, öt alrendszerrel: Tervező, Gyártás, Megrendelői portál, Admin és Jegyközpont. A Tervezőben interjúkból, tizenegy jóváhagyott fázisban készül el az üzleti specifikáció; a Gyártás ebből ellenőrzötten állítja elő az adatmodellt, a jogosultságokat, a workflow-kat és a teszteket.",
+            "A Winzard mindent egyetlen forrásból, a jóváhagyott üzleti specifikációból állít elő: automatikusan készül belőle a dokumentáció, majd maga az alkalmazás is. A gyártási lánc és a Tervező mára egy platformba egyesült.",
           metrics: [
             { value: "5 000+", label: "commit" },
             { value: "830+", label: "beolvasztott PR" },
@@ -308,28 +324,40 @@ export const hu: CV = {
       intro: "Üzleti elemzés, tervezés és fejlesztés a Spartan Code Zrt.-nél.",
       projects: [
         {
+          id: "hatosagi-ugyviteli-rendszer",
+          slug: "hatosagi-ugyviteli-rendszer",
           title: "Hatósági ügyviteli rendszer",
           tagline: "Közlekedési infrastruktúra",
+          highlight:
+            "Publikus ügyfélportál és belső ügyintézői felület több alrendszerrel. Az iratkezelést én térképeztem fel és fejlesztettem le.",
           context: "Spartan Code Zrt., ügyfélprojekt",
           tags: ["Üzleti elemzés", "Iratkezelés", "REST API-integráció"],
           description:
-            "Nagyméretű hatósági ügyviteli rendszer több alrendszerrel: publikus ügyfélportál (külföldi ügyfeleknek is) és belső ügyintézői felület. Az iratkezelést az üzleti igényekhez igazítva képeztem le, és REST API-n kapcsoltam a rendszerhez, így az ügy minden alrendszeren át követhető.",
+            "Nagyméretű hatósági ügyviteli rendszer több alrendszerrel: publikus ügyfélportál, amelyet külföldi ügyfelek is használhatnak, és belső felület az ügyintézőknek.",
         },
         {
+          id: "erettsegi-nyilvantarto",
+          slug: "erettsegi-nyilvantarto",
           title: "Érettségi-nyilvántartó rendszer",
           tagline: "Oktatási ágazat, bizalmas adatkezelés",
+          highlight:
+            "A magyar érettségi titkos nyilvántartása. Az iratkezelést a jogszabályok szerint én térképeztem fel és fejlesztettem le.",
           context: "Spartan Code Zrt., ügyfélprojekt",
           tags: ["Low-code", "Iratkezelés", "Jogszabályi megfelelés"],
           description:
-            "Bizalmas érettségi adatok nyilvántartása, amelyet a cég low-code keretrendszerében építettem fel. Az iratkezelés teljes körűen, a vonatkozó jogszabályok szerint kapcsolódik hozzá.",
+            "A magyar érettségi titkos nyilvántartása, a jogszabályoknak megfelelő, teljes körű iratkezeléssel.",
         },
         {
+          id: "projekttervezest-tamogato-rendszer",
+          slug: "projekttervezest-tamogato-rendszer",
           title: "Projekttervezést támogató rendszer",
           tagline: "Önálló tervezés és fejlesztés",
+          highlight:
+            "Projektek, alkalmazások és rendszerelemek nyilvántartása, amelyből a dokumentáció és a diagramok maguktól készülnek.",
           context: "Spartan Code Zrt.",
           tags: ["Üzleti elemzés", "Rendszertervezés"],
           description:
-            "Projektek, alkalmazások és rendszerelemek strukturált nyilvántartása, amelyet elejétől végéig én terveztem és fejlesztettem. A rögzített adatokból automatikusan dokumentáció és diagramok készülnek.",
+            "Projektek, alkalmazások és rendszerelemek strukturált nyilvántartása, amelyet elejétől végéig én terveztem és fejlesztettem.",
         },
       ],
     },
@@ -339,8 +367,12 @@ export const hu: CV = {
       intro: "Megrendelőknek készült és saját munkák, amelyek élőben megnézhetők.",
       projects: [
         {
+          id: "cegvarazs",
+          slug: "cegvarazs",
           title: "Cégvarázs",
           tagline: "Szolgáltatói oldal és belső CRM, Winzarddal gyártva",
+          highlight:
+            "Szolgáltatói oldal, mögötte folyamatosan bővülő ügyviteli rendszerrel, amely az érdeklődőtől az ajánlaton és a szerződésen át a projektig követi az ügyfelet.",
           context: "Saját projekt, 2026 decemberétől",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
@@ -353,12 +385,14 @@ export const hu: CV = {
           },
         },
         {
+          id: "artukor",
+          slug: "artukor",
           title: "Ártükör",
           tagline: "Ajánlatkérés és tételes árösszehasonlítás, Winzarddal gyártva",
           context: "Saját projekt, 2026 decemberétől",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
-            "A megbízó kiírja a munkát, ajánlatot kér rá, és tételenként hasonlítja össze az árakat; ha részajánlatot is enged, tételenként más-más nyertest választhat. Zárt ajánlatnál az árakat csak a megbízó látja, ő is csak a határidő után, a vállalkozók egymásét soha. A specifikáció tizenkét területet fed le a kiírástól a jóváhagyáson, a szerződésen és a pénzügyön át a bizalmi funkciókig; a meghívásos Piactéren több cég dolgozik együtt.",
+            "A megbízó kiírja a munkát, ajánlatot kér rá, és tételenként hasonlítja össze az árakat; ha részajánlatot is enged, tételenként más-más nyertest választhat. A specifikáció tizenkét területet fed le a kiírástól a jóváhagyáson, a szerződésen és a pénzügyön át a bizalmi funkciókig; a meghívásos Piactéren több cég dolgozik együtt.",
           link: { label: "artukor-uat.vercel.app", href: "https://artukor-uat.vercel.app" },
           image: {
             src: "/projects/artukor-light.webp",
@@ -367,12 +401,14 @@ export const hu: CV = {
           },
         },
         {
+          id: "munkahid",
+          slug: "munkahid",
           title: "Munkahíd",
           tagline: "Toborzási és értékesítési rendszer munkáltatóknak, Winzarddal gyártva",
           context: "Saját projekt, 2026 decemberétől",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
-            "Munkáltatók és diákszövetkezetek állásait viszi el helyi közösségekbe, bármilyen munkakörre. A belső rendszer a partnerszerzéstől az ajánlaton, a szerződésen és az ellenőrzött álláson át a jóváhagyott kampányig és a havi riportig vezeti a munkát. Hely, idő és bruttó bér nélkül hirdetés nem megy ki, posztolni csak ember posztol, és jelentkezői személyes adatot nem tárol: a jelentkezés a munkáltatónál történik, a rendszerben csak a darabszám marad.",
+            "Munkáltatók és diákszövetkezetek állásait viszi el helyi közösségekbe, bármilyen munkakörre. A belső rendszer a partnerszerzéstől az ajánlaton, a szerződésen és az ellenőrzött álláson át a jóváhagyott kampányig és a havi riportig vezeti a munkát.",
           link: { label: "munkahid-uat.vercel.app", href: "https://munkahid-uat.vercel.app" },
           image: {
             src: "/projects/munkahid-light.webp",
@@ -381,6 +417,8 @@ export const hu: CV = {
           },
         },
         {
+          id: "galerum",
+          slug: "galerum",
           title: "Galerum",
           tagline: "Kurált online galéria és piactér kortárs művészeknek, Winzarddal gyártva",
           context: "Saját projekt, 2026 decemberétől",
@@ -394,8 +432,12 @@ export const hu: CV = {
           },
         },
         {
+          id: "sipos-ferenc",
+          slug: "sipos-ferenc",
           title: "Sipos Ferenc festő",
           tagline: "Kétnyelvű galéria, webshop és saját kezelőfelület",
+          highlight:
+            "A régi oldal teljes tartalmát új, kétnyelvű oldalra költöztettem. A látogató vásárolhat vagy egyedi képet rendelhet, a festő a saját felületén kezeli a rendeléseket és a képeket.",
           context: "Megrendelői weboldal, 2026",
           tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel Blob"],
           description:
@@ -407,6 +449,8 @@ export const hu: CV = {
           },
         },
         {
+          id: "cityplan",
+          slug: "cityplan",
           title: "CityPlan",
           tagline: "Településtervező iroda megújult weboldala",
           context: "Megrendelői weboldal",
@@ -420,6 +464,8 @@ export const hu: CV = {
           },
         },
         {
+          id: "quiz-star",
+          slug: "quiz-star",
           title: "Quiz Star",
           tagline: "Kvízmesteri pult élő ponttáblával",
           context: "Echobase Kft.",
@@ -433,6 +479,8 @@ export const hu: CV = {
           },
         },
         {
+          id: "ingatlan-portal",
+          slug: "ingatlan-portal",
           title: "Ingatlan Portál",
           tagline: "Publikus portál és belső CRM-koncepció",
           context: "Saját projekt",

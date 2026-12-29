@@ -28,6 +28,7 @@ export const plainText = (text: string) => text.replaceAll(WORD_JOINER, "");
  */
 const untouchedKeys = new Set([
   "id",
+  "slug",
   "name",
   "role",
   "roleParts",
@@ -35,6 +36,7 @@ const untouchedKeys = new Set([
   "src",
   "darkSrc",
   "path",
+  "projectsPath",
   "paths",
   "emailSubject",
   "email",

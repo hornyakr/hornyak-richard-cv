@@ -194,6 +194,9 @@ export async function arriveFromLanguageSwap() {
   await new Promise<void>((resolve) => setTimeout(resolve, 0));
 
   if (swap) restorePosition(swap);
+  // A kézi mód csak az érkezésre szólt: egy projektoldalról visszalépve a böngésző állítsa vissza
+  // a görgetési helyzetet.
+  history.scrollRestoration = "auto";
 
   const tracks = reducedMotion() ? [] : track(visibleTextNodes());
   paint(tracks, 0, (t, threshold) => t >= threshold);

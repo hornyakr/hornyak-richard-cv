@@ -5,6 +5,7 @@ import { accessibility } from "@/content/accessibility";
 import { privacy } from "@/content/privacy";
 import type { LegalDoc } from "@/content/privacy/types";
 import type { Locale } from "@/content/types";
+import { projectEntries, projectPaths } from "@/lib/projects";
 import {
   accessibilityUpdated,
   contentUpdated,
@@ -30,12 +31,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: docLanguages },
     }));
   };
+  const projects = projectEntries(content.hu).flatMap(({ project }) => {
+    const paths = projectPaths(project.id);
+    const projectLanguages = Object.fromEntries(
+      locales.map((locale) => [content[locale].htmlLang, absolute(paths[locale])]),
+    );
+    return locales.map((locale) => ({
+      url: absolute(paths[locale]),
+      lastModified: contentUpdated,
+      alternates: { languages: projectLanguages },
+    }));
+  });
   return [
     ...locales.map((locale) => ({
       url: absolute(content[locale].path),
       lastModified: contentUpdated,
       alternates: { languages },
     })),
+    ...projects,
     ...legal(privacy, privacyUpdated),
     ...legal(accessibility, accessibilityUpdated),
   ];

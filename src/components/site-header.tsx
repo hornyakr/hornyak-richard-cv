@@ -62,7 +62,7 @@ function goToSection(id: string) {
 
 /**
  * Horgonnyal érkezve (pl. nyelvváltás után) a böngésző még a hidratálás előtt görget,
- * de a projektsáv utána megváltoztatja az oldal magasságát. Ezért a betöltés után
+ * de a betűk és a képek utána megváltoztathatják az oldal magasságát. Ezért a betöltés után
  * egyszer újra a horgonyhoz igazítunk.
  */
 function useInitialHashScroll() {

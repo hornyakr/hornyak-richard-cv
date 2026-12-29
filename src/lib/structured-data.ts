@@ -1,5 +1,6 @@
 import { content, locales } from "@/content";
-import type { CV } from "@/content/types";
+import type { CV, Project } from "@/content/types";
+import { projectEntries, projectPath } from "@/lib/projects";
 import { contentUpdatedAt, nameForms, pageTitle, siteUrl } from "@/lib/site";
 
 const absolute = (path: string) => new URL(path, siteUrl).toString();
@@ -7,6 +8,49 @@ const absolute = (path: string) => new URL(path, siteUrl).toString();
 /** A személy azonosítója nyelvtől független, így a két nyelvi oldal ugyanarra a személyre mutat. */
 const personId = `${absolute("/")}#person`;
 const websiteId = `${absolute("/")}#website`;
+
+/** Egy projekt csomópontja; az azonosítója a saját oldala, az élő változat a `sameAs`. */
+const projectNode = (cv: CV, project: Project, description: string) => ({
+  "@type": "CreativeWork",
+  "@id": `${absolute(projectPath(cv, project))}#project`,
+  name: project.title,
+  description,
+  url: absolute(projectPath(cv, project)),
+  ...(project.link ? { sameAs: project.link.href } : {}),
+  creator: { "@id": personId },
+  keywords: project.tags.join(", "),
+});
+
+/** Egy projektoldal gráfja: maga a projekt, a készítője és az oldal helye a webhelyen. */
+export function projectJsonLd(cv: CV, project: Project) {
+  const url = absolute(projectPath(cv, project));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${project.title} – ${cv.name}`,
+        inLanguage: cv.htmlLang,
+        dateModified: contentUpdatedAt,
+        mainEntity: { "@id": `${url}#project` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        isPartOf: { "@id": websiteId },
+      },
+      projectNode(cv, project, project.description),
+      { "@type": "Person", "@id": personId, name: cv.name, url: absolute(cv.path) },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: cv.name, item: absolute(cv.path) },
+          { "@type": "ListItem", position: 2, name: project.title, item: url },
+        ],
+      },
+    ],
+  };
+}
 
 /**
  * Az oldal schema.org-gráfja: profiloldal, a személy és a referenciaprojektek listája.
@@ -16,9 +60,6 @@ export function profileJsonLd(cv: CV) {
   const pageUrl = absolute(cv.path);
   const otherNames = nameForms.filter((name) => name !== cv.name);
   const languages = locales.map((locale) => content[locale].htmlLang);
-  const linkedProjects = cv.projectGroups
-    .flatMap((group) => group.projects)
-    .filter((project) => project.link);
 
   return {
     "@context": "https://schema.org",
@@ -78,17 +119,10 @@ export function profileJsonLd(cv: CV) {
         "@type": "ItemList",
         "@id": `${pageUrl}#projects`,
         name: cv.sections.projects.title,
-        itemListElement: linkedProjects.map((project, index) => ({
+        itemListElement: projectEntries(cv).map(({ project }, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          item: {
-            "@type": "CreativeWork",
-            name: project.title,
-            description: `${project.tagline}. ${project.description}`,
-            url: project.link!.href,
-            creator: { "@id": personId },
-            keywords: project.tags.join(", "),
-          },
+          item: projectNode(cv, project, project.tagline),
         })),
       },
     ],

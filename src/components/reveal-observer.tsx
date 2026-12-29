@@ -2,6 +2,9 @@
 
 import { useEffect } from "react";
 
+/** A `reveal` animáció hossza (globals.css), kis ráhagyással. */
+const SETTLE_MS = 700;
+
 /**
  * Egyszeri megjelenés görgetéskor: a `.reveal` elem akkor tűnik fel, amikor először a nézetbe
  * ér, és utána úgy marad. (A görgetéshez kötött CSS-animáció navigálás vagy ugrás után egyes
@@ -15,7 +18,10 @@ export function RevealObserver() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-shown", "in");
+          const { target } = entry;
+          target.setAttribute("data-shown", "in");
+          // Utána az animáció lekerül az elemről, így félúton beragadva sem maradhat halvány.
+          setTimeout(() => target.setAttribute("data-shown", "now"), SETTLE_MS);
           io.unobserve(entry.target);
         }
       },
