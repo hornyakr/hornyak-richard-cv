@@ -1,5 +1,7 @@
 import { content, locales } from "@/content";
-import type { CV } from "@/content/types";
+import { projectDetails } from "@/content/project-details";
+import type { CV, Project } from "@/content/types";
+import { projectPath } from "@/lib/projects";
 import { contentUpdated, nameForms, pageTitle, siteUrl } from "@/lib/site";
 import { plainText } from "@/lib/typography";
 
@@ -11,6 +13,27 @@ import { plainText } from "@/lib/typography";
 const absolute = (path: string) => new URL(path, siteUrl).toString();
 
 const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n");
+
+/** A projektoldal bővebb leírása, ha van. */
+function detailMarkdown(cv: CV, project: Project): string {
+  const detail = projectDetails[project.id]?.[cv.locale];
+  if (!detail) return "";
+  return [
+    detail.metrics ? list(detail.metrics.map(({ value, label }) => `${label}: ${value}`)) : "",
+    detail.metricsNote ?? "",
+    ...detail.sections.map((section) =>
+      [
+        `##### ${section.title}`,
+        ...(section.paragraphs ?? []),
+        section.items ? list(section.items.map(({ term, text }) => `${term}: ${text}`)) : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
+    ),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
 
 function cvMarkdown(cv: CV): string {
   const { sections } = cv;
@@ -47,6 +70,8 @@ function cvMarkdown(cv: CV): string {
               : "",
             `${cv.ui.tagsLabel}: ${project.tags.join(", ")}`,
             project.link ? `URL: ${project.link.href}` : "",
+            `${cv.ui.projectDetails}: ${absolute(projectPath(cv, project))}`,
+            detailMarkdown(cv, project),
           ]
             .filter(Boolean)
             .join("\n\n"),

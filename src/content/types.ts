@@ -56,8 +56,14 @@ export type ProjectMetric = {
 };
 
 export type Project = {
+  /** Nyelvtől független azonosító: ez köti össze a magyar és az angol projektoldalt. */
+  id: string;
+  /** Az aloldal útvonalának utolsó tagja (nyelvenként eltérhet). */
+  slug: string;
   title: string;
   tagline: string;
+  /** Rövid leírás a főoldali kártyára és a keresőknek; a teljes szöveg a projektoldalon van. */
+  highlight?: string;
   context: string;
   tags: string[];
   description: string;
@@ -74,6 +80,19 @@ export type ProjectImage = {
   /** Screenshot of the site's dark theme; shown instead of `src` in dark mode. */
   darkSrc?: string;
   alt: string;
+};
+
+/** Egy projektoldal bővebb leírása (lásd project-details.ts). */
+export type ProjectDetail = {
+  metrics?: ProjectMetric[];
+  /** Mikori és honnan való számok. */
+  metricsNote?: string;
+  sections: {
+    id: string;
+    title: string;
+    paragraphs?: string[];
+    items?: { term: string; text: string }[];
+  }[];
 };
 
 export type ProjectGroup = {
@@ -129,6 +148,15 @@ export type UiCopy = {
   /** Darabszámok betűvel, a 0–10 tartományban (pl. „két projekt”). */
   numberWords: string[];
   scrollHint: string;
+  projectDetails: string;
+  allProjects: string;
+  previousProject: string;
+  nextProject: string;
+  /** Az előző és a következő projekt navigációjának neve. */
+  projectPager: string;
+  /** A projektoldal morzsamenüjének neve. */
+  breadcrumb: string;
+  projectContact: string;
   languagesTitle: string;
   otherTitle: string;
   contactIntro: string;
@@ -152,6 +180,8 @@ export type CV = {
   ogLocale: string;
   /** Az oldal útvonala ezen a nyelven. */
   path: string;
+  /** A projektoldalak közös útvonala ezen a nyelven. */
+  projectsPath: string;
   /** A nyelv neve a nyelvváltóban (rövid és teljes). */
   languageCode: string;
   languageName: string;

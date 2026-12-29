@@ -51,6 +51,18 @@ const AI_BOTS = [
   "Bingbot",
 ];
 
+/** A projektoldalak a webhelytérképből: egy új projekt magától bekerül az ellenőrzésbe. */
+{
+  const map = await fetch(`${base}/sitemap.xml`, { headers: { "user-agent": UA } }).then((res) =>
+    res.text(),
+  );
+  for (const [, loc] of map.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const path = new URL(loc).pathname;
+    if (/^\/projektek\/./.test(path)) PAGES.push({ path, lang: "hu", project: true });
+    if (/^\/en\/projects\/./.test(path)) PAGES.push({ path, lang: "en", project: true });
+  }
+}
+
 let errors = 0;
 let warnings = 0;
 const ok = (msg) => console.log(`  ok    ${msg}`);
@@ -147,7 +159,7 @@ for (const page of PAGES) {
   check(noAlt.length === 0, `minden képnek van alt szövege (${imgs.length} kép)`);
 
   const ogImage = attr(tags(head, /<meta[^>]+property="og:image"[^>]*>/g)[0] ?? "", "content");
-  if (page.home) {
+  if (page.home || page.project) {
     check(Boolean(ogImage), "og:image");
     for (const key of ["og:title", "og:description", "og:url", "og:locale"])
       check(new RegExp(`property="${key}"`).test(head), key);
@@ -160,12 +172,14 @@ for (const page of PAGES) {
         `az og:image betölthető (${img.status})`,
       );
     }
-    const md = tags(head, /<link[^>]+type="text\/markdown"[^>]*>/g);
-    check(
-      md.length > 0,
-      "Markdown-változat jelölve (<link rel=alternate type=text/markdown>)",
-      true,
-    );
+    if (page.home) {
+      const md = tags(head, /<link[^>]+type="text\/markdown"[^>]*>/g);
+      check(
+        md.length > 0,
+        "Markdown-változat jelölve (<link rel=alternate type=text/markdown>)",
+        true,
+      );
+    }
   }
 
   const text = visibleText(html);
@@ -176,7 +190,7 @@ for (const page of PAGES) {
   const blocks = [
     ...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g),
   ].map((m) => m[1]);
-  if (page.home) check(blocks.length > 0, "van JSON-LD");
+  if (page.home || page.project) check(blocks.length > 0, "van JSON-LD");
   for (const block of blocks) {
     let data;
     try {
@@ -188,6 +202,11 @@ for (const page of PAGES) {
     const graph = data["@graph"] ?? [data];
     const types = graph.map((n) => n["@type"]);
     const person = graph.find((n) => n["@type"] === "Person");
+    if (page.project) {
+      check(types.includes("CreativeWork"), "CreativeWork");
+      check(types.includes("BreadcrumbList"), "BreadcrumbList");
+      persons.set(page.path, person?.["@id"]);
+    }
     if (!page.home) continue;
     check(types.includes("ProfilePage"), "ProfilePage");
     if (page.path === "/") check(types.includes("WebSite"), "WebSite (oldalnév) a gyökéroldalon");
@@ -232,6 +251,12 @@ const [hu, en] = [pageData.get("/"), pageData.get("/en")];
 if (hu && en) {
   check(hu.alternates.en === "/en" && en.alternates.hu === "/", "a hreflang kölcsönös (/ ↔ /en)");
 }
+for (const [path, { alternates, lang }] of pageData) {
+  const other = lang === "hu" ? "en" : "hu";
+  const back = pageData.get(alternates[other])?.alternates[lang];
+  if (path !== "/" && path !== "/en")
+    check(back === path, `a hreflang kölcsönös (${path} ↔ ${alternates[other]})`);
+}
 const ids = new Set(persons.values());
 check(ids.size === 1, `ugyanaz a Person @id mindkét nyelven (${[...ids].join(", ")})`);
 
@@ -260,9 +285,21 @@ for (const page of PAGES.filter((p) => p.home)) {
   );
 }
 
+console.log("\nBelső hivatkozások a projektoldalakra");
+for (const home of PAGES.filter((p) => p.home)) {
+  const html = await get(home.path).then((res) => res.text());
+  const missing = PAGES.filter(
+    (p) => p.project && p.lang === home.lang && !html.includes(`href="${p.path}"`),
+  );
+  check(
+    missing.length === 0,
+    `${home.path}: minden projektoldal elérhető a főoldalról${missing.length ? ` (hiányzik: ${missing.map((p) => p.path).join(", ")})` : ""}`,
+  );
+}
+
 console.log("\nHibaoldal");
-{
-  const res = await get("/nincs-ilyen-oldal-" + Date.now());
+for (const missing of ["/", "/projektek/", "/en/projects/"]) {
+  const res = await get(`${missing}nincs-ilyen-oldal-${Date.now()}`);
   check(res.status === 404, `nem létező útvonal 404-et ad (${res.status})`);
   const html = await res.text();
   check(

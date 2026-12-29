@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
         destination: `${productionSiteUrl}/:path*`,
         permanent: true,
       },
+      // A projektoldalak közös útvonalának nincs saját oldala: a főoldal projektrésze a listájuk.
+      { source: "/projektek", destination: "/#projektek", permanent: false },
+      { source: "/en/projects", destination: "/en#projects", permanent: false },
     ];
   },
   // Két gyökér-layout (magyar és angol) mellett a 404-oldal közös, layouttól független.

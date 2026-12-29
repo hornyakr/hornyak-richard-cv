@@ -11,6 +11,7 @@ export const en: CV = {
   htmlLang: "en",
   ogLocale: "en_GB",
   path: "/en",
+  projectsPath: "/en/projects",
   languageCode: "EN",
   languageName: "English",
   sections: {
@@ -90,6 +91,13 @@ export const en: CV = {
       "ten",
     ],
     scrollHint: "keep scrolling →",
+    projectDetails: "Details",
+    allProjects: "All projects",
+    previousProject: "Previous project",
+    nextProject: "Next project",
+    projectPager: "Browse projects",
+    breadcrumb: "Breadcrumb",
+    projectContact: "Questions about this project?",
     languagesTitle: "Languages",
     otherTitle: "Other",
     contactIntro: "Get in touch by email, or download the full CV as a PDF.",
@@ -272,21 +280,29 @@ export const en: CV = {
       featured: true,
       projects: [
         {
+          id: "ai-workbench",
+          slug: "ai-workbench",
           title: "AI Workbench",
           tagline: "Rule-Driven AI Workflow",
+          highlight:
+            "Guides the work of AI agents through development along professional rules, with ticketing, conflict handling and mandatory checks.",
           context: "Personal project, since October 2026",
           tags: ["Claude Code", "Codex", "MCP", "PostgreSQL", "TypeScript"],
           description:
-            "Guides the work of AI agents through the development process along professional rules: ticketing, conflict handling for parallel sessions, rule gates, model selection, effort tracking, review and a learning loop. I evolved the first, file-based version (Markdown, YAML, scripts) into a PostgreSQL-based service and MCP server; Winzard is developed on it. My goal is to extend the approach to other professions.",
+            "Guides the work of AI agents through the development process along professional rules: ticketing, conflict handling for parallel sessions, rule gates, model selection, effort tracking, review and a learning loop.",
           isPrivate: true,
         },
         {
+          id: "winzard-platform",
+          slug: "winzard-platform",
           title: "Winzard Platform",
           tagline: "Specification-Driven Application Production, from Interview to Release",
+          highlight:
+            "Interviews become an approved specification, and from that the documentation and the application itself are generated automatically.",
           context: "Personal project, since July 2026",
           tags: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "Docker"],
           description:
-            "The Winzard production pipeline and the Planner have merged into one platform with five subsystems: Planner, Production, Client Portal, Admin and Ticket Centre. In the Planner, the business specification is built from interviews in eleven approved phases; Production then generates the data model, permissions, workflows and tests from it in a verified way.",
+            "Winzard produces everything from a single source, the approved business specification: first the documentation, then the application itself, both automatically. The production pipeline and the Planner have now merged into one platform.",
           metrics: [
             { value: "5,000+", label: "commits" },
             { value: "830+", label: "merged PRs" },
@@ -307,28 +323,40 @@ export const en: CV = {
       intro: "Business analysis, design and development at Spartan Code Zrt.",
       projects: [
         {
+          id: "hatosagi-ugyviteli-rendszer",
+          slug: "public-authority-case-management",
           title: "Public-Authority Case Management System",
           tagline: "Transport Infrastructure",
+          highlight:
+            "A client portal and an internal caseworker interface. I mapped and developed the document management.",
           context: "Spartan Code Zrt., client project",
           tags: ["Business analysis", "Document management", "REST API integration"],
           description:
-            "Large-scale public-authority case management system with several subsystems: a public client portal (also serving clients abroad) and an internal caseworker interface. I mapped document management to the business requirements and connected it through a REST API, so each case can be followed across every subsystem.",
+            "Large-scale public-authority case management system with several subsystems: a public client portal that also serves clients abroad, and an internal interface for caseworkers.",
         },
         {
+          id: "erettsegi-nyilvantarto",
+          slug: "school-leaving-exam-registry",
           title: "School-Leaving Exam Registry",
           tagline: "Education Sector, Confidential Data",
+          highlight:
+            "The secret registry of the Hungarian school-leaving exam. I mapped and developed its document management as the law requires.",
           context: "Spartan Code Zrt., client project",
           tags: ["Low-code", "Document management", "Legal compliance"],
           description:
-            "A registry for confidential school-leaving (matura) exam data, which I built in the company’s low-code framework. Document management is fully connected to it, in line with the applicable law.",
+            "The secret registry of the Hungarian school-leaving (matura) exam, with full document management that complies with the law.",
         },
         {
+          id: "projekttervezest-tamogato-rendszer",
+          slug: "project-planning-support-system",
           title: "Project Planning Support System",
           tagline: "Independent design and development",
+          highlight:
+            "A structured record of projects, applications and system components, from which documentation and diagrams are generated automatically.",
           context: "Spartan Code Zrt.",
           tags: ["Business analysis", "System design"],
           description:
-            "A structured registry of projects, applications and system components, which I designed and built from start to finish. Documentation and diagrams are generated automatically from the recorded data.",
+            "A structured registry of projects, applications and system components, which I designed and built from start to finish.",
         },
       ],
     },
@@ -338,8 +366,12 @@ export const en: CV = {
       intro: "Work built for clients and personal projects, all viewable live.",
       projects: [
         {
+          id: "cegvarazs",
+          slug: "cegvarazs",
           title: "Cégvarázs",
           tagline: "Service Website and Internal CRM, Built with Winzard",
+          highlight:
+            "A service website backed by a continuously growing business system that follows each client from lead through offer and contract to project.",
           context: "Personal project, since December 2026",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
@@ -352,12 +384,14 @@ export const en: CV = {
           },
         },
         {
+          id: "artukor",
+          slug: "artukor",
           title: "Ártükör",
           tagline: "Requests for Quotes and Item-by-Item Price Comparison, Built with Winzard",
           context: "Personal project, since December 2026",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
-            "The client posts a job, requests quotes and compares prices item by item; if partial bids are allowed, each item can have a different winner. In a sealed tender only the client sees the prices, and only after the deadline; contractors never see each other's. The specification covers twelve areas, from posting through approval, contracts and finance to trust features; on the invitation-only Marketplace several companies work together.",
+            "The client posts a job, requests quotes and compares prices item by item; if partial bids are allowed, each item can have a different winner. The specification covers twelve areas, from posting through approval, contracts and finance to trust features; on the invitation-only Marketplace several companies work together.",
           link: { label: "artukor-uat.vercel.app", href: "https://artukor-uat.vercel.app" },
           image: {
             src: "/projects/artukor-light.webp",
@@ -366,12 +400,14 @@ export const en: CV = {
           },
         },
         {
+          id: "munkahid",
+          slug: "munkahid",
           title: "Munkahíd",
           tagline: "Recruitment and Sales System for Employers, Built with Winzard",
           context: "Personal project, since December 2026",
           tags: ["Winzard", "Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
           description:
-            "It takes the vacancies of employers and student cooperatives to local communities, for any kind of job. The internal system guides the work from winning a partner through offer, contract and checked vacancy to an approved campaign and the monthly report. No ad goes out without place, time and gross pay, only people post, and no applicant personal data is stored: people apply at the employer, and the system keeps only the count.",
+            "It takes the vacancies of employers and student cooperatives to local communities, for any kind of job. The internal system guides the work from winning a partner through offer, contract and checked vacancy to an approved campaign and the monthly report.",
           link: { label: "munkahid-uat.vercel.app", href: "https://munkahid-uat.vercel.app" },
           image: {
             src: "/projects/munkahid-light.webp",
@@ -380,6 +416,8 @@ export const en: CV = {
           },
         },
         {
+          id: "galerum",
+          slug: "galerum",
           title: "Galerum",
           tagline:
             "Curated Online Gallery and Marketplace for Contemporary Artists, Built with Winzard",
@@ -394,8 +432,12 @@ export const en: CV = {
           },
         },
         {
+          id: "sipos-ferenc",
+          slug: "ferenc-sipos",
           title: "Ferenc Sipos, Painter",
           tagline: "Bilingual Gallery, Shop and Own Back Office",
+          highlight:
+            "I migrated the full content of the old site to a new bilingual one. Visitors can buy or commission a painting, and the painter manages orders and images in his own back office.",
           context: "Client website, 2026",
           tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Vercel Blob"],
           description:
@@ -407,6 +449,8 @@ export const en: CV = {
           },
         },
         {
+          id: "cityplan",
+          slug: "cityplan",
           title: "CityPlan",
           tagline: "Redesigned Website for an Urban Planning Practice",
           context: "Client website",
@@ -420,6 +464,8 @@ export const en: CV = {
           },
         },
         {
+          id: "quiz-star",
+          slug: "quiz-star",
           title: "Quiz Star",
           tagline: "Quizmaster Console with a Live Scoreboard",
           context: "Echobase Kft.",
@@ -433,6 +479,8 @@ export const en: CV = {
           },
         },
         {
+          id: "ingatlan-portal",
+          slug: "real-estate-portal",
           title: "Real Estate Portal",
           tagline: "Public Portal and Internal CRM Concept",
           context: "Personal project",
